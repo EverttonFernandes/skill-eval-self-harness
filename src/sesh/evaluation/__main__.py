@@ -14,8 +14,14 @@ def main() -> int:
     root = Path.cwd()
     fixture = root / "contexts/java/skills/java-unit-testing/evals/fixtures/controlled-responses.json"
     try:
-        results = evaluate_skill(root / "contexts", root / "schemas", "java", "java-unit-testing",
-                                 read_artifact(root, fixture), origin="synthetic")
+        results = evaluate_skill(
+            root / "contexts",
+            root / "schemas",
+            "java",
+            "java-unit-testing",
+            read_artifact(root, fixture),
+            origin="synthetic",
+        )
     except EvaluationInputError as error:
         parser.exit(2, f"Evaluation input error: {error}\n")
     print(json.dumps(results, indent=2, allow_nan=False))

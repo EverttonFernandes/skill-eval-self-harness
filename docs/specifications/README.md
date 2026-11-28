@@ -10,3 +10,4 @@ Cada especificação define comportamento esperado e aceitação para implementa
 - [Distribuição e atualização](distribution.md) — FR-008, NFR-005
 
 - [Benchmarking e integração com providers](benchmarking.md) — FR-003, NFR-002, NFR-004
+- [Development Harness e Quality Gates Python](development-harness.md) — política de desenvolvimento da plataforma

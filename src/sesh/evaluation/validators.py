@@ -3,8 +3,15 @@
 import json
 from typing import Any
 
-JSON_TYPES = {dict: "object", list: "array", str: "string", int: "number",
-              float: "number", bool: "boolean", type(None): "null"}
+JSON_TYPES = {
+    dict: "object",
+    list: "array",
+    str: "string",
+    int: "number",
+    float: "number",
+    bool: "boolean",
+    type(None): "null",
+}
 
 
 def _lookup(response: Any, path: list[str]) -> tuple[bool, Any]:

@@ -86,7 +86,7 @@ def parse_frontmatter(document: str) -> tuple[dict[str, str], str]:
     for field in ("name", "description"):
         if not metadata.get(field, "").strip():
             raise StructuralError(f"Missing or empty frontmatter field {field!r}.")
-    return metadata, "\n".join(lines[end + 1:])
+    return metadata, "\n".join(lines[end + 1 :])
 
 
 def local_references(body: str) -> Iterator[str]:

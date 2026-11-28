@@ -14,6 +14,14 @@ Read the relevant specifications before implementation. Use progressive disclosu
 | Distribution | [Distribution](docs/specifications/distribution.md) and [governance](docs/specifications/governance.md) |
 | Planning and completion | [Implementation roadmap](docs/roadmap/implementation-plan.md) and the active milestone's Definition of Done |
 
+## Python development
+
+- Load [Python code quality](.agents/skills/python-code-quality/SKILL.md) for Python code, scripts, and tests.
+- Load [Python testing](.agents/skills/python-testing/SKILL.md) for behavior changes and test or coverage work.
+- Load [Python quality review](.agents/skills/python-quality-review/SKILL.md) for material changes or evidence review. Use a distinct reviewer execution for Independent Review.
+- Apply [evidence-backed completion](.agents/rules/evidence-backed-completion.md) and the [quality gate commands](docs/specifications/development-harness.md) before declaring Python work complete. The production package requires separate 95% unit line and branch coverage. Report failed, skipped, and blocked checks as observed.
+- For Development Harness changes, consult [harness evals](.agents/rules/harness-evals.md). Keep product evals under their own contracts.
+
 ## Working rules
 
 - Respect approved ADRs and the requested scope. Record proposed changes to requirements or architecture explicitly and seek maintainer approval for significant architectural changes.

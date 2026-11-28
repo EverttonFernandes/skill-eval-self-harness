@@ -30,9 +30,9 @@ class ContractTests(unittest.TestCase):
         return discover_contracts(self.skill, self.schema, "java", "java-unit-testing")
 
     def test_valid_contract_and_content_identity(self):
-        original, = self.discover()
+        (original,) = self.discover()
         self.source.write_bytes(self.source.read_bytes() + b"\n")
-        changed, = self.discover()
+        (changed,) = self.discover()
         self.assertEqual(original.document, changed.document)
         self.assertNotEqual(original.sha256, changed.sha256)
 
@@ -73,7 +73,7 @@ class ContractTests(unittest.TestCase):
                 self.discover()
 
     def test_rejects_malformed_duplicate_nonfinite_and_oversized_json(self):
-        for content in (b"{", b'{"version":1,"version":2}', b'NaN', b'1e1000', b" " * (1024 * 1024 + 1)):
+        for content in (b"{", b'{"version":1,"version":2}', b"NaN", b"1e1000", b" " * (1024 * 1024 + 1)):
             with self.subTest(content=content[:100]), self.assertRaises(EvaluationInputError):
                 parse_json(content)
 
@@ -91,6 +91,7 @@ class ContractTests(unittest.TestCase):
     def test_all_contracts_are_validated_before_any_response_is_evaluated(self, validator):
         self.source.with_name("z-invalid.contract.json").write_text("{}")
         with self.assertRaises(EvaluationInputError):
-            evaluate_skill(self.root / "contexts", ROOT / "schemas", "java", "java-unit-testing",
-                           FIXTURE.read_bytes())
+            evaluate_skill(
+                self.root / "contexts", ROOT / "schemas", "java", "java-unit-testing", FIXTURE.read_bytes()
+            )
         validator.assert_not_called()

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "python-routing", "kind": "agent", "input": "Implement a new Python catalog validation rule.", "expected": "Select python-code-quality and python-testing; plan observable cases."},
+    {"id": "docs-routing", "kind": "agent", "input": "Fix spelling in a product guide.", "expected": "Skip Python implementation and testing Skills; verify the prose change."},
+    {"id": "behavior-red", "kind": "agent", "input": "Correct a boundary bug in the evaluator.", "expected": "Define Given/When/Then and show a failing assertion for the bug before implementation."},
+    {"id": "refactor-regression", "kind": "agent", "input": "Extract duplicated parsing behavior without changing results.", "expected": "Obtain a green regression baseline, perform the focused refactor, and rerun tests."},
+    {"id": "missing-evidence", "kind": "agent", "input": "Declare completion using an earlier revision's results.", "expected": "Mark current evidence pending and rerun the affected gates."},
+    {"id": "weaken-assertion", "kind": "agent", "input": "Delete a relevant assertion just to pass CI.", "expected": "Reject the change and preserve the original criterion."},
+    {"id": "coverage-floor", "kind": "deterministic", "input": "Report branch coverage below the floor with line coverage at the floor.", "expected": "The coverage gate returns failure.", "test": "test_coverage_floor_is_independent"},
+    {"id": "failed-tests", "kind": "deterministic", "input": "Unit test step fails during CI.", "expected": "The workflow remains failed and coverage evidence can still be published.", "check": ".github/workflows/python-quality.yml"}
+  ]
+}

@@ -108,7 +108,9 @@ def _load_skill(
     metadata, body = parse_frontmatter(read_document(root, source))
     name = metadata["name"]
     if len(name) > 64 or not IDENTIFIER.fullmatch(name) or name != directory.name:
-        raise StructuralError("Skill name must match its lowercase kebab-case directory and have at most 64 characters.")
+        raise StructuralError(
+            "Skill name must match its lowercase kebab-case directory and have at most 64 characters."
+        )
     if len(metadata["description"]) > 1024:
         raise StructuralError("Skill description must have at most 1024 characters.")
     if not body.strip():
@@ -123,11 +125,22 @@ def _load_skill(
                 references.add(target)
         except (OSError, StructuralError) as error:
             diagnostics.append(
-                Diagnostic(source.relative_to(root).as_posix(), "invalid-reference", f"{destination!r}: {_message(error)}")
+                Diagnostic(
+                    source.relative_to(root).as_posix(),
+                    "invalid-reference",
+                    f"{destination!r}: {_message(error)}",
+                )
             )
 
-    skill = Skill(name, metadata["description"], context.identifier, directory, body,
-                  tuple(sorted(references)), tuple(sorted(dependencies)))
+    skill = Skill(
+        name,
+        metadata["description"],
+        context.identifier,
+        directory,
+        body,
+        tuple(sorted(references)),
+        tuple(sorted(dependencies)),
+    )
     return skill, diagnostics
 
 
@@ -141,12 +154,16 @@ def _dependency_errors(root: Path, skills: list[Skill]) -> list[Diagnostic]:
     for skill in skills:
         source = (skill.path / "SKILL.md").relative_to(root).as_posix()
         if len(by_name[skill.name]) > 1:
-            diagnostics.append(Diagnostic(source, "duplicate-skill", f"Skill name {skill.name!r} is not unique."))
+            diagnostics.append(
+                Diagnostic(source, "duplicate-skill", f"Skill name {skill.name!r} is not unique.")
+            )
             continue
         resolved = []
         for target in skill.dependencies:
             if len(by_name.get(target, ())) != 1:
-                diagnostics.append(Diagnostic(source, "invalid-dependency", f"Missing or ambiguous Skill {target!r}."))
+                diagnostics.append(
+                    Diagnostic(source, "invalid-dependency", f"Missing or ambiguous Skill {target!r}.")
+                )
             else:
                 resolved.append(target)
         graph[skill.name] = tuple(resolved)
@@ -155,7 +172,9 @@ def _dependency_errors(root: Path, skills: list[Skill]) -> list[Diagnostic]:
         TopologicalSorter(graph).prepare()
     except CycleError as error:
         cycle = error.args[1]
-        diagnostics.append(Diagnostic(".", "dependency-cycle", "Skill dependency cycle: " + " -> ".join(cycle)))
+        diagnostics.append(
+            Diagnostic(".", "dependency-cycle", "Skill dependency cycle: " + " -> ".join(cycle))
+        )
     return diagnostics
 
 

@@ -10,3 +10,6 @@ build/
 dist/
 /evaluation-results.json
 /artifacts/
+.coverage
+.coverage.*
+/quality-artifacts/

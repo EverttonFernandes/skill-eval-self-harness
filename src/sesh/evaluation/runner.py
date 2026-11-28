@@ -32,7 +32,9 @@ def classify(statuses: list[str]) -> str:
 def evaluate_scenario(scenario: dict, response: object, *, grade=None) -> dict:
     """Evaluate one scenario, optionally delegating semantic assertions."""
     assertions = [
-        grade(assertion) if grade and assertion["kind"] == "semantic" else evaluate_assertion(assertion, response)
+        grade(assertion)
+        if grade and assertion["kind"] == "semantic"
+        else evaluate_assertion(assertion, response)
         for assertion in scenario["assertions"]
     ]
     prompt_bytes = json.dumps(scenario["prompt"], ensure_ascii=True).encode("ascii")
@@ -44,8 +46,15 @@ def evaluate_scenario(scenario: dict, response: object, *, grade=None) -> dict:
     }
 
 
-def evaluate_skill(catalog_root: Path, schema_root: Path, context_id: str, skill_id: str,
-                   response_bundle: bytes, *, origin: str = "supplied") -> list[dict]:
+def evaluate_skill(
+    catalog_root: Path,
+    schema_root: Path,
+    context_id: str,
+    skill_id: str,
+    response_bundle: bytes,
+    *,
+    origin: str = "supplied",
+) -> list[dict]:
     """Evaluate JSON responses as data, regardless of where they were produced."""
     if origin not in ("synthetic", "supplied"):
         raise EvaluationInputError("Unknown response origin.")
@@ -53,13 +62,16 @@ def evaluate_skill(catalog_root: Path, schema_root: Path, context_id: str, skill
     if not catalog.valid:
         diagnostic = catalog.diagnostics[0]
         raise EvaluationInputError(f"Invalid Skill catalog: {diagnostic.path!r} ({diagnostic.code}).")
-    skill = next((item for item in catalog.skills if (item.context_id, item.name) == (context_id, skill_id)), None)
+    skill = next(
+        (item for item in catalog.skills if (item.context_id, item.name) == (context_id, skill_id)), None
+    )
     if skill is None:
         raise EvaluationInputError("Selected context and Skill were not found.")
 
     schema_root = schema_root.absolute()
-    contracts = discover_contracts(skill.path, schema_validator(schema_root, "evaluation-contract"),
-                                   context_id, skill_id)
+    contracts = discover_contracts(
+        skill.path, schema_validator(schema_root, "evaluation-contract"), context_id, skill_id
+    )
     bundle = parse_json(response_bundle)
     validate(schema_validator(schema_root, "evaluation-responses"), bundle)
     linked = bundle["responses"]
@@ -85,14 +97,20 @@ def evaluate_skill(catalog_root: Path, schema_root: Path, context_id: str, skill
         summary = {status: sum(item["status"] == status for item in scenarios) for status in STATUSES}
         required = [item["status"] for item in scenarios if item["criticality"] == "required"]
         result = {
-            "schema_version": 1, "run_id": str(uuid4()), "context_id": context_id, "skill_id": skill_id,
+            "schema_version": 1,
+            "run_id": str(uuid4()),
+            "context_id": context_id,
+            "skill_id": skill_id,
             "skill_sha256": skill_hash,
             "contract": {"id": document["id"], "version": document["version"], "sha256": contract.sha256},
             "response_bundle": bundle_identity.copy(),
             "environment": {"python": platform.python_version(), "platform": platform.system()},
-            "started_at": started_at.isoformat(), "finished_at": datetime.now(timezone.utc).isoformat(),
+            "started_at": started_at.isoformat(),
+            "finished_at": datetime.now(timezone.utc).isoformat(),
             "duration_ms": int((time.monotonic() - start) * 1000),
-            "status": classify(required), "summary": summary, "scenarios": scenarios,
+            "status": classify(required),
+            "summary": summary,
+            "scenarios": scenarios,
         }
         validate(result_schema, result)
         results.append(result)

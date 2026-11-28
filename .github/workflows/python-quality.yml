@@ -1,0 +1,59 @@
+name: Python quality
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.4'
+      - name: Install controlled dependencies
+        id: install
+        run: |
+          mkdir -p quality-artifacts
+          python -m pip install --constraint scripts/quality-constraints.txt -e '.[quality]'
+          python -m pip freeze --all --exclude skill-eval-self-harness > quality-artifacts/dependencies.txt
+      - name: Formatting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ruff format --check src tests scripts
+      - name: Linting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ruff check src tests scripts
+      - name: Type checking
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: mypy
+      - name: Unit tests and coverage evidence
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          python -m pytest --ignore=tests/integration --cov=src/sesh --cov-report=term-missing \
+            --cov-report=json:quality-artifacts/unit-coverage.json --junitxml=quality-artifacts/unit-tests.xml
+      - name: Independent coverage floors
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python scripts/check_coverage.py quality-artifacts/unit-coverage.json
+      - name: Offline integration tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m pytest tests/integration --junitxml=quality-artifacts/integration-tests.xml
+      - name: Static security analysis
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bandit -r src scripts -ll -f json -o quality-artifacts/bandit.json
+      - name: Dependency audit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pip-audit --strict --disable-pip --no-deps --requirement quality-artifacts/dependencies.txt --format json --output quality-artifacts/pip-audit.json
+      - name: Publish quality evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: python-quality-${{ github.sha }}
+          path: quality-artifacts/
+          if-no-files-found: warn
+          retention-days: 7

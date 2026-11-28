@@ -26,8 +26,11 @@ class Snapshot:
     def describe(self) -> dict:
         manifest = {path.as_posix(): digest(content) for path, content in self.files}
         return {
-            "id": self.name, "sha256": digest(json.dumps(manifest, sort_keys=True).encode()),
-            "files": manifest, "file_count": len(self.files), "skill_bytes": len(self.files[0][1]),
+            "id": self.name,
+            "sha256": digest(json.dumps(manifest, sort_keys=True).encode()),
+            "files": manifest,
+            "file_count": len(self.files),
+            "skill_bytes": len(self.files[0][1]),
             "reference_count": len(self.files) - 1,
             "reference_bytes": sum(len(content) for _, content in self.files[1:]),
             "context_loaded": None,

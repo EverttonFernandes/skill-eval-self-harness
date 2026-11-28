@@ -27,7 +27,9 @@ def read_artifact(root: Path, path: Path) -> bytes:
         with checked_path(root, path).open("rb") as stream:
             data = stream.read(MAX_ARTIFACT_BYTES + 1)
     except (OSError, StructuralError) as error:
-        raise EvaluationInputError(f"Missing or unsafe artifact {path.relative_to(root).as_posix()!r}.") from error
+        raise EvaluationInputError(
+            f"Missing or unsafe artifact {path.relative_to(root).as_posix()!r}."
+        ) from error
     if len(data) > MAX_ARTIFACT_BYTES:
         raise EvaluationInputError(f"Artifact {path.name!r} exceeds 1 MiB.")
     return data
@@ -57,8 +59,9 @@ def parse_json(content: bytes) -> Any:
     if len(content) > MAX_ARTIFACT_BYTES:
         raise EvaluationInputError("JSON input exceeds 1 MiB.")
     try:
-        return json.loads(content, object_pairs_hook=_unique_keys,
-                          parse_constant=_nonfinite, parse_float=_finite_number)
+        return json.loads(
+            content, object_pairs_hook=_unique_keys, parse_constant=_nonfinite, parse_float=_finite_number
+        )
     except (UnicodeError, ValueError, RecursionError) as error:
         if isinstance(error, EvaluationInputError):
             raise
@@ -76,7 +79,9 @@ def validate(validator: Draft202012Validator, value: Any) -> None:
         validator.validate(value)
     except ValidationError as error:
         path = "/".join(str(part) for part in error.absolute_path) or "/"
-        raise EvaluationInputError(f"Invalid document at {path}: {error.validator} validation failed.") from error
+        raise EvaluationInputError(
+            f"Invalid document at {path}: {error.validator} validation failed."
+        ) from error
 
 
 @dataclass(frozen=True)
@@ -85,8 +90,9 @@ class Contract:
     sha256: str
 
 
-def discover_contracts(skill_root: Path, validator: Draft202012Validator,
-                       context_id: str, skill_id: str) -> tuple[Contract, ...]:
+def discover_contracts(
+    skill_root: Path, validator: Draft202012Validator, context_id: str, skill_id: str
+) -> tuple[Contract, ...]:
     directory = skill_root / "evals"
     try:
         paths = sorted(checked_path(skill_root, directory, directory=True).glob("*.contract.json"))
