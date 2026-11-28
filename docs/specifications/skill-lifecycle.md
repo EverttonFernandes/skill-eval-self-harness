@@ -1,5 +1,7 @@
 # Ciclo de vida da Skill
 
+As regras de ciclo de vida a seguir descrevem o fluxo previsto até a publicação. O [contrato estrutural do Milestone 1](#contrato-estrutural-do-milestone-1) delimita as capacidades disponíveis no catálogo local.
+
 **Entradas e precondições.** Um autor autorizado fornece identidade, contexto, versão candidata, frontmatter, metadata de descoberta e ativação, conteúdo, dependências e compatibilidade declarada. O manifesto do contexto relaciona Skills, Evals, fixtures, metadata, versões e changelog, quando aplicáveis.
 
 **Comportamento.** Validar metadata, caminhos, referências, dependências, ciclos e compatibilidade. Estruturar instruções com Progressive Disclosure e Conditional Details. Carregar referências, scripts e assets conforme necessidade. Preferir scripts determinísticos para operações previsíveis. Skills novas podem nascer no repositório central e passam pelos mesmos gates e revisão. A entidade mantém identidade lógica entre revisões.
@@ -15,6 +17,8 @@
 FR-001, FR-007, NFR-002 no [PRD](../product/prd.md). ADRs [0001](../adr/0001-centralized-skill-management.md), [0003](../adr/0003-logical-skill-contexts.md), [0011](../adr/0011-immutable-versioned-releases.md).
 
 ## Contrato estrutural do Milestone 1
+
+A [organização física do repositório](../architecture/system-design.md#organização-física-do-repositório) define onde ficam o catálogo, o código compartilhado e os testes da plataforma.
 
 O catálogo local recebe o caminho do diretório `contexts/`. Cada entrada desse diretório é um Logical Context de conhecimento. A organização em disco segue `contexts/<context-id>/context.toml` e `contexts/<context-id>/skills/<skill-name>/SKILL.md`. Artefatos opcionais ficam dentro da Skill e podem ser adicionados quando houver conteúdo. Incluir um novo contexto ou Skill nessa estrutura dispensa alterações no código. Logical Contexts mantêm a distinção em relação aos [DDD Bounded Contexts](../architecture/bounded-contexts.md).
 

@@ -4,6 +4,20 @@
 
 O SESH gerencia artefatos usados por AI Coding Agents durante o desenvolvimento. Skills são entidades com identidade e histórico. Evals são contratos comportamentais. A proposta de Modular Monolith privilegia coesão, baixo acoplamento, contratos explícitos e testes isolados. Providers, Git, CI/CD e Consumer Projects são integrações externas. O Development Harness em [AGENTS.md](../../AGENTS.md) governa o desenvolvimento do SESH. O Self-Harness Engine é uma capacidade planejada do produto.
 
+## Organização física do repositório
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `contexts/` | Catálogo central organizado por Logical Context, com manifestos, Skills e seus artefatos de autoria, como References, Eval Definitions e Fixtures. |
+| `src/sesh/` | Pacote Python com os módulos compartilhados e executáveis da plataforma. No Milestone 1, reúne a descoberta do catálogo e a validação estrutural. |
+| `tests/` | Testes automatizados da plataforma, incluindo fixtures de teste isoladas. |
+| `docs/` | Documentação de produto e arquitetura, Specifications, ADRs e governança. |
+| `.github/workflows/` | Local previsto para os workflows de automação a partir do milestone de CI/CD. |
+
+Cada Logical Context organiza artefatos por conhecimento e responsabilidade. O mesmo código em `src/sesh/` atende a todos os contextos. `scan_catalog` recebe o caminho do catálogo e aplica o [contrato estrutural do Milestone 1](../specifications/skill-lifecycle.md#contrato-estrutural-do-milestone-1). A [distinção entre Logical Contexts, módulos e DDD Bounded Contexts](bounded-contexts.md) também se aplica à organização em disco.
+
+Evaluation, Benchmarking, Quality Gates, Self-Harness, Skill Registry e Distribution serão módulos compartilhados de `src/sesh/`, introduzidos respectivamente nos milestones 2, 3, 4, 5, 7 e 8. O [roadmap](../roadmap/implementation-plan.md) orienta essa evolução. Crie diretórios de implementação e de automação quando houver entregáveis para eles. A convenção detalha a aplicação dos [ADRs propostos](../adr/README.md) e sua adoção formal segue a revisão do maintainer.
+
 ## Componentes e contratos
 
 | Componente | Responsabilidade e fronteira de integração |

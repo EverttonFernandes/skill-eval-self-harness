@@ -4,6 +4,8 @@ O [roadmap](implementation-plan.md) define a sequência, e o [PRD](../product/pr
 
 Use `Pending`, `In Progress`, `Implemented`, `Validated` ou `Blocked`. `Validated` exige evidência verificável vinculada ao critério. Para os itens estruturais do Milestone 1, execute `PYTHONPATH=src python3 -m unittest discover -s tests -v` em um ambiente com as dependências do projeto, ou siga os [passos de instalação e teste](../../README.pt-BR.md#validação-local). Foram executados 19 testes em Python 3.14.4 no Linux, sem falhas ou skips.
 
+Na revisão da [organização física](../architecture/system-design.md#organização-física-do-repositório), a suíte passou novamente com 19 testes. Para reproduzir a verificação direta do catálogo do repositório, execute `scan_catalog(Path("contexts"))` conforme o README. O resultado foi o contexto `java`, a Skill `java-unit-testing`, duas referências locais e zero diagnósticos (MVP-002 a MVP-005).
+
 | ID | Capacidade | Milestone | Status | Aceitação | Evidência | Requisitos |
 | --- | --- | --- | --- | --- | --- | --- |
 | MVP-001 | Fundação documental | 0 | Validated | Visão, requisitos, arquitetura, ADRs, Specifications, diagramas e roadmap navegáveis. | [Fundação versionada](../../README.md), commit local `7b981cb`. | FR-001 a FR-009, NFR-001 a NFR-006 |
