@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "controlled-responses",
+  "responses": {
+    "test-planning": {
+      "structured-plan": {
+        "framework": "JUnit 5",
+        "accepted_boundaries": [1, 4],
+        "rejected_cases": [0, 5]
+      },
+      "invalid-counts": {"rejected_cases": [0]},
+      "behavioral-judgment": "Assert that the call throws, then check the repository state."
+    }
+  }
+}

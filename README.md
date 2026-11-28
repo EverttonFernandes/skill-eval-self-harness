@@ -7,7 +7,7 @@
 
 Skills for AI Coding Agents often evolve independently across repositories. Teams duplicate instructions and struggle to tell whether a change improves behavior, preserves existing capabilities, or increases token use and cost. SESH proposes a central platform to create, evaluate, evolve, version, and distribute these Skills for software development.
 
-**Status:** Milestone 1 is implemented and pending maintainer review. The local Python catalog discovers and structurally validates Skills and logical contexts. The Java unit-testing Skill includes conditional references and draft Eval scenarios. Behavioral evaluation, releases, consumer CLI, and automation are planned.
+**Status:** Milestone 2 scope correction is implemented and pending maintainer review. The local catalog discovers Skills and contexts. The Python evaluation engine applies deterministic validators to structured responses. Agent-based evaluation, semantic grading, benchmarking, releases, consumer CLI, and automation are planned.
 
 ## Local validation
 
@@ -19,7 +19,16 @@ python -m unittest discover -s tests -v
 python -c "from pathlib import Path; from sesh import scan_catalog; c = scan_catalog(Path('contexts')); print(c); raise SystemExit(0 if c.valid else 1)"
 ```
 
-The catalog checks structure. The draft scenarios have not been executed.
+The catalog checks structure. The evaluator checks the behavior of synthetic test artifacts. Skill activation remains unevaluated.
+
+## Local evaluation demo
+
+From the repository root, with the Python package installed as above, run the controlled demonstration. It uses synthetic JSON responses and writes schema-validated evidence. The three scenarios exercise an objective pass, an objective failure, and a pending semantic assertion. The demonstration validates the engine mechanics. Skill behavior with an agent remains unevaluated.
+
+```sh
+python -m sesh.evaluation > evaluation-results.json
+python -m unittest discover -s tests -v
+```
 
 ## Architecture and lifecycle
 

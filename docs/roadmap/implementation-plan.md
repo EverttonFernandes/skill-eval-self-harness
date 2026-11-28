@@ -4,7 +4,7 @@ A sequência é proposta e cada etapa começa após revisão de suas dependênci
 
 Os milestones 1 e 2 entregam validação estrutural e evidência comportamental local. Os milestones 3 e 4 permitem validar políticas com candidatas manuais. A primeira automação autônoma pode então operar em ambiente controlado antes da integração com publicação e distribuição. O milestone 9 depende da validação manual dos fluxos que automatiza. Hardening no milestone 10 complementa proteções presentes desde a primeira execução.
 
-O Milestone 1 foi implementado e aguarda revisão do maintainer. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 2 depende de aprovação explícita.
+A correção de escopo do Milestone 2 está em revisão. O motor local avalia respostas estruturadas e mantém julgamento semântico e execução de agentes como capacidades futuras. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 3 depende de aprovação explícita.
 
 ## Milestone 0 — Fundação do projeto e arquitetura
 
@@ -31,12 +31,12 @@ O Milestone 1 foi implementado e aguarda revisão do maintainer. O [MVP Checklis
 ## Milestone 2 — Contratos e Eval Engine determinístico
 
 - **Objetivo** — Medir comportamento em cenários controlados.
-- **Escopo** — Contratos, assertions, fixtures, validators e controle de acesso.
+- **Escopo** — Contratos JSON, prompts, respostas sintéticas, assertions determinísticas em Python e evidência estruturada. Assertions semânticas são declaradas para integração futura.
 - **Dependências** — 1.
-- **Entregáveis** — Executor local inicial com evidência por fixture.
-- **Aceitação** — A mesma fixture objetiva gera evidência rastreável. Candidatas não conseguem modificar contratos.
+- **Entregáveis** — Executor local integrado ao catálogo, schemas de contrato, respostas e resultado, e evidências com fixtures sintéticas. Veja a [Specification](../specifications/eval-contracts.md#contrato-executável-do-milestone-2).
+- **Aceitação** — A mesma fixture objetiva gera classificações consistentes e evidência rastreável. O motor lê contratos sob controle do avaliador e trata respostas como dados.
 - **Riscos** — Manipulação ou baixa representatividade de fixtures.
-- **Definition of Done** — Validar execução nominal e falhas, revisão de permissões e identificação de versões.
+- **Definition of Done** — Validar aprovação e reprovação objetivas, pendência semântica, rejeição de insumos inválidos e identificação dos insumos. Definir permissões para held-out datasets antes do uso desses dados.
 - **Rastreabilidade** — FR-002, NFR-001. ADRs [0004](../adr/0004-eval-driven-evolution.md), [0007](../adr/0007-protected-evaluation-contracts.md), [0008](../adr/0008-independent-evaluation-and-optimization.md).
 
 ## Milestone 3 — Benchmarking e Champion/Challenger

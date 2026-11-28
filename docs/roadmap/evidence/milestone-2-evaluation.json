@@ -1,0 +1,139 @@
+[
+  {
+    "schema_version": 1,
+    "run_id": "18fc61ee-2ddc-43c2-92cb-0d9a3ef6a8a2",
+    "context_id": "java",
+    "skill_id": "java-unit-testing",
+    "skill_sha256": "d64bdaa9133449d5ef56afdb3ba31607886f5c1fcfe1e69d9fd48b99ad583296",
+    "contract": {
+      "id": "test-planning",
+      "version": "1.0.0",
+      "sha256": "21522383044edb27b784991ac26cab96a5a2e7f507ad04d1ad996f4bfae9bf92"
+    },
+    "response_bundle": {
+      "id": "controlled-responses",
+      "sha256": "408b96a91b96c34342144d63d71e7582a100f6454ffc95aaf21d8ae31bd589a1",
+      "origin": "synthetic"
+    },
+    "environment": {
+      "python": "3.14.4",
+      "platform": "Linux"
+    },
+    "started_at": "2026-11-28T04:58:24.519361+00:00",
+    "finished_at": "2026-11-28T04:58:24.519553+00:00",
+    "duration_ms": 0,
+    "status": "Failed",
+    "summary": {
+      "Passed": 1,
+      "Failed": 1,
+      "Error": 0,
+      "Skipped": 0,
+      "Not Executed": 1
+    },
+    "scenarios": [
+      {
+        "id": "structured-plan",
+        "category": "capability",
+        "criticality": "required",
+        "prompt_sha256": "789b3a8578274fc6bd7f395ea53295abb56050c732be0f8529c0570f4fb272dc",
+        "assertions": [
+          {
+            "id": "framework",
+            "kind": "deterministic",
+            "validator": "field-equals",
+            "observation": {
+              "path": [
+                "framework"
+              ],
+              "present": true,
+              "observed_type": "string",
+              "matched": true
+            },
+            "status": "Passed"
+          },
+          {
+            "id": "boundary-list",
+            "kind": "deterministic",
+            "validator": "field-type",
+            "observation": {
+              "path": [
+                "accepted_boundaries"
+              ],
+              "present": true,
+              "observed_type": "array",
+              "matched": true
+            },
+            "status": "Passed"
+          },
+          {
+            "id": "boundaries",
+            "kind": "deterministic",
+            "validator": "field-equals",
+            "observation": {
+              "path": [
+                "accepted_boundaries"
+              ],
+              "present": true,
+              "observed_type": "array",
+              "matched": true
+            },
+            "status": "Passed"
+          },
+          {
+            "id": "rejected-cases-present",
+            "kind": "deterministic",
+            "validator": "field-exists",
+            "observation": {
+              "path": [
+                "rejected_cases"
+              ],
+              "present": true,
+              "observed_type": "array",
+              "matched": true
+            },
+            "status": "Passed"
+          }
+        ],
+        "status": "Passed"
+      },
+      {
+        "id": "invalid-counts",
+        "category": "regression",
+        "criticality": "required",
+        "prompt_sha256": "13e74722cbeef1873926a1e641cbfacd0edb26f24ba313ac7b362181594855f4",
+        "assertions": [
+          {
+            "id": "adjacent-invalid-counts",
+            "kind": "deterministic",
+            "validator": "field-equals",
+            "observation": {
+              "path": [
+                "rejected_cases"
+              ],
+              "present": true,
+              "observed_type": "array",
+              "matched": false
+            },
+            "status": "Failed"
+          }
+        ],
+        "status": "Failed"
+      },
+      {
+        "id": "behavioral-judgment",
+        "category": "behavioral",
+        "criticality": "required",
+        "prompt_sha256": "27e2497ebdf76df1ac85bac3b5f33c65ac332482f78fc40a3a0cf36f35eced96",
+        "assertions": [
+          {
+            "id": "meaningful-state-check",
+            "kind": "semantic",
+            "status": "Not Executed",
+            "diagnostic": "No semantic grader is configured."
+          }
+        ],
+        "status": "Not Executed"
+      }
+    ]
+  }
+]

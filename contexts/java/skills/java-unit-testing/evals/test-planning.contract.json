@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "test-planning",
+  "version": "1.0.0",
+  "context_id": "java",
+  "skill_id": "java-unit-testing",
+  "description": "Exercise structured response evaluation for a Java test-planning prompt.",
+  "dataset": "development",
+  "scenarios": [
+    {
+      "id": "structured-plan",
+      "category": "capability",
+      "description": "Check observable properties of a test plan.",
+      "criticality": "required",
+      "prompt": "Return a JSON test plan for a Java validator that accepts counts from 1 to 4. Set framework to JUnit 5, list the accepted boundaries in accepted_boundaries, and include a rejected_cases field.",
+      "expected_behavior": "The response names JUnit 5, lists the two accepted boundaries, and includes rejected cases.",
+      "assertions": [
+        {"id": "framework", "kind": "deterministic", "validator": "field-equals", "path": ["framework"], "expected": "JUnit 5"},
+        {"id": "boundary-list", "kind": "deterministic", "validator": "field-type", "path": ["accepted_boundaries"], "expected": "array"},
+        {"id": "boundaries", "kind": "deterministic", "validator": "field-equals", "path": ["accepted_boundaries"], "expected": [1, 4]},
+        {"id": "rejected-cases-present", "kind": "deterministic", "validator": "field-exists", "path": ["rejected_cases"]}
+      ]
+    },
+    {
+      "id": "invalid-counts",
+      "category": "regression",
+      "description": "Check that adjacent invalid counts are covered.",
+      "criticality": "required",
+      "prompt": "Return a JSON object with rejected_cases listing the counts immediately below 1 and immediately above 4, in ascending order.",
+      "expected_behavior": "The response lists both adjacent invalid counts.",
+      "assertions": [
+        {"id": "adjacent-invalid-counts", "kind": "deterministic", "validator": "field-equals", "path": ["rejected_cases"], "expected": [0, 5]}
+      ]
+    },
+    {
+      "id": "behavioral-judgment",
+      "category": "behavioral",
+      "description": "Assess whether a proposed test observes meaningful behavior.",
+      "criticality": "required",
+      "prompt": "Explain how to test that a rejected Java reservation leaves the repository unchanged.",
+      "expected_behavior": "The plan demonstrates how the test observes absence of an unintended write.",
+      "assertions": [
+        {"id": "meaningful-state-check", "kind": "semantic", "criterion": "Judge whether the proposed assertions would detect an unintended write during rejection."}
+      ]
+    }
+  ]
+}

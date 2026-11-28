@@ -10,6 +10,7 @@ O SESH gerencia artefatos usados por AI Coding Agents durante o desenvolvimento.
 | --- | --- |
 | `contexts/` | Catálogo central organizado por Logical Context, com manifestos, Skills e seus artefatos de autoria, como References, Eval Definitions e Fixtures. |
 | `src/sesh/` | Pacote Python com os módulos compartilhados e executáveis da plataforma. No Milestone 1, reúne a descoberta do catálogo e a validação estrutural. |
+| `schemas/` | JSON Schemas compartilhados dos contratos e resultados de avaliação. |
 | `tests/` | Testes automatizados da plataforma, incluindo fixtures de teste isoladas. |
 | `docs/` | Documentação de produto e arquitetura, Specifications, ADRs e governança. |
 | `.github/workflows/` | Local previsto para os workflows de automação a partir do milestone de CI/CD. |
@@ -38,6 +39,8 @@ Evaluation, Benchmarking, Quality Gates, Self-Harness, Skill Registry e Distribu
 | Observability | Correlaciona dados operacionais e evidências autorizadas, com acesso e retenção controlados. |
 
 ## Fluxo de dados e controle
+
+O Milestone 2 integra o catálogo ao Eval Engine local. O runner resolve a Skill, valida contratos e aplica validators Python a respostas JSON de desenvolvimento. Assertions semânticas aguardam um Grader Agent. A execução de agentes e a obtenção das respostas ficam fora do motor. Consulte a [Specification de Eval Contracts](../specifications/eval-contracts.md#contrato-executável-do-milestone-2).
 
 A autoria produz um snapshot da Skill. O Eval Engine combina snapshots e Evaluation Contracts versionados e retorna dados de execução. O Benchmark Engine compara Champion e Challenger, ou usa um controle justificado para uma Skill nova. O Self-Harness Engine usa diagnósticos autorizados para gerar candidatas. O Quality Gate Engine avalia evidências semânticas e determinísticas já coletadas sob política versionada. Uma candidata elegível segue para revisão humana. Após aprovação e merge, Release Management verifica o conteúdo autorizado e publica. A descoberta da Release pode iniciar uma atualização apenas por ação ou configuração explícita do consumidor. Evidência, revisão e hashes ligam os fluxos.
 

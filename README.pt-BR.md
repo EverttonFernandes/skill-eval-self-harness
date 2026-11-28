@@ -7,7 +7,7 @@
 
 Skills para AI Coding Agents frequentemente evoluem de forma independente entre repositórios. Equipes duplicam instruções e têm dificuldade para saber se uma mudança melhora o comportamento, preserva capacidades existentes ou aumenta o consumo de tokens e o custo. O SESH propõe uma plataforma central para criar, avaliar, evoluir, versionar e distribuir essas Skills para desenvolvimento de software.
 
-**Status:** O Milestone 1 foi implementado e aguarda revisão do maintainer. O catálogo local em Python descobre e valida estruturalmente Skills e contextos lógicos. A Skill de testes unitários em Java inclui referências condicionais e cenários de Eval em rascunho. A avaliação comportamental, as Releases, a CLI consumidora e a automação estão planejadas.
+**Status:** A correção de escopo do Milestone 2 foi implementada e aguarda revisão do maintainer. O catálogo local descobre Skills e contextos. O motor Python aplica validators determinísticos a respostas estruturadas. Avaliação com agentes, julgamento semântico, benchmarking, Releases, CLI consumidora e automação estão planejados.
 
 ## Validação local
 
@@ -19,7 +19,16 @@ python -m unittest discover -s tests -v
 python -c "from pathlib import Path; from sesh import scan_catalog; c = scan_catalog(Path('contexts')); print(c); raise SystemExit(0 if c.valid else 1)"
 ```
 
-O catálogo verifica a estrutura. Os cenários em rascunho ainda não foram executados.
+O catálogo verifica a estrutura. O avaliador verifica o comportamento de artefatos de teste sintéticos. A ativação da Skill permanece sem avaliação.
+
+## Demonstração local de avaliação
+
+Na raiz do repositório e com o pacote Python instalado conforme os passos acima, execute a demonstração controlada. Ela usa respostas sintéticas em JSON e grava evidência validada pelo schema. Os três cenários exercitam aprovação objetiva, falha objetiva e uma assertion semântica pendente. A demonstração valida o funcionamento do motor. O comportamento da Skill com um agente permanece sem avaliação.
+
+```sh
+python -m sesh.evaluation > evaluation-results.json
+python -m unittest discover -s tests -v
+```
 
 ## Arquitetura e ciclo de vida
 
