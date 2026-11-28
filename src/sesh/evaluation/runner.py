@@ -21,7 +21,7 @@ from .contracts import (
 from .validators import evaluate_assertion
 
 STATUSES = ("Passed", "Failed", "Error", "Skipped", "Not Executed")
-PRIORITY = ("Error", "Failed", "Not Executed", "Skipped", "Passed")
+PRIORITY = ("Error", "Failed", "Not Executed", "Inconclusive", "Skipped", "Passed")
 
 
 def classify(statuses: list[str]) -> str:
@@ -29,19 +29,19 @@ def classify(statuses: list[str]) -> str:
     return next((status for status in PRIORITY if status in statuses), "Not Executed")
 
 
-def _scenario_results(document: dict, responses: dict) -> list[dict]:
-    scenarios = []
-    for scenario in document["scenarios"]:
-        response = responses[scenario["id"]]
-        assertions = [evaluate_assertion(assertion, response) for assertion in scenario["assertions"]]
-        prompt_bytes = json.dumps(scenario["prompt"], ensure_ascii=True).encode("ascii")
-        scenarios.append({
-            **{key: scenario[key] for key in ("id", "category", "criticality")},
-            "prompt_sha256": digest(prompt_bytes),
-            "assertions": assertions,
-            "status": classify([entry["status"] for entry in assertions]),
-        })
-    return scenarios
+def evaluate_scenario(scenario: dict, response: object, *, grade=None) -> dict:
+    """Evaluate one scenario, optionally delegating semantic assertions."""
+    assertions = [
+        grade(assertion) if grade and assertion["kind"] == "semantic" else evaluate_assertion(assertion, response)
+        for assertion in scenario["assertions"]
+    ]
+    prompt_bytes = json.dumps(scenario["prompt"], ensure_ascii=True).encode("ascii")
+    return {
+        **{key: scenario[key] for key in ("id", "category", "criticality")},
+        "prompt_sha256": digest(prompt_bytes),
+        "assertions": assertions,
+        "status": classify([entry["status"] for entry in assertions]),
+    }
 
 
 def evaluate_skill(catalog_root: Path, schema_root: Path, context_id: str, skill_id: str,
@@ -78,7 +78,10 @@ def evaluate_skill(catalog_root: Path, schema_root: Path, context_id: str, skill
         started_at = datetime.now(timezone.utc)
         start = time.monotonic()
         document = contract.document
-        scenarios = _scenario_results(document, linked[document["id"]])
+        scenarios = [
+            evaluate_scenario(scenario, linked[document["id"]][scenario["id"]])
+            for scenario in document["scenarios"]
+        ]
         summary = {status: sum(item["status"] == status for item in scenarios) for status in STATUSES}
         required = [item["status"] for item in scenarios if item["criticality"] == "required"]
         result = {

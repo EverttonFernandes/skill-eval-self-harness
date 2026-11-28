@@ -15,13 +15,13 @@ Na revisão da [organização física](../architecture/system-design.md#organiza
 | MVP-005 | Validação estrutural de Skills | 1 | Validated | Diagnosticar referências, estrutura, colisões, ciclos e caminhos inseguros sem executar material. | `test_broken_and_unsafe_references`, `test_duplicate_names_are_reported_for_both_contexts`, `test_detects_cycles`, `test_symlinks_cannot_escape_catalog_or_skill_boundaries`, `test_does_not_execute_instructions_or_scripts`. | FR-001, NFR-001 (controles estruturais) |
 | MVP-006 | Eval Contracts | 2 | Implemented | Versionar contratos executáveis e proteger datasets. | [Contrato com prompts e assertions](../../contexts/java/skills/java-unit-testing/evals/test-planning.contract.json), schema e [testes de rejeição](../../tests/evaluation/test_contracts.py). O acesso a held-out datasets continua pendente. | FR-002, NFR-001 |
 | MVP-007 | Avaliação determinística | 2 | Validated | Executar assertions objetivas e gerar resultado por fixture. | [Execução Python](evidence/milestone-2-evaluation.json) com aprovação e falha objetivas e semântica `Not Executed`. [Integração](../../tests/integration/test_structured_evaluation.py) cobre também uma Skill editorial. A evidência valida o motor com respostas controladas. | FR-002 |
-| MVP-008 | Baseline Execution | 3 | Pending | Executar Champion ou controle justificado para Skill nova. | — | FR-003 |
-| MVP-009 | Champion/Challenger Comparison | 3 | Pending | Comparar métricas sob condições equivalentes. | — | FR-003, NFR-002 |
-| MVP-010 | Benchmarking | 3 | Pending | Registrar repetições, cobertura e variabilidade. | — | FR-003, NFR-002 |
+| MVP-008 | Baseline Execution | 3 | Implemented | Executar Champion ou controle justificado para Skill nova. | [Teste de isolamento local](../../tests/benchmarking/test_benchmark.py) e [adapter Codex](../../src/sesh/providers/codex.py). Verificação real bloqueada no MVP-023. | FR-003 |
+| MVP-009 | Champion/Challenger Comparison | 3 | Implemented | Comparar métricas sob condições equivalentes. | Testes locais exercitam snapshots explícitos, condições incompatíveis e regressão. | FR-003, NFR-002 |
+| MVP-010 | Benchmarking | 3 | Implemented | Registrar repetições, cobertura e variabilidade. | [Resumo da execução simulada](evidence/milestone-3-fake-summary.json), assertions determinísticas e grading em sessão separada. | FR-003, NFR-002 |
 | MVP-011 | Quality Gates | 4 | Pending | Aplicar política versionada de modo determinístico. | — | FR-004, NFR-003 |
 | MVP-012 | Evolução autônoma de Skills | 5 | Pending | Criar candidata e terminar no limite configurado. | — | FR-005 |
 | MVP-013 | Candidate Rejection | 5 | Pending | Rejeitar candidata sem ganho elegível e preservar o Champion. | — | FR-004, FR-005 |
-| MVP-014 | Geração de evidências | 3 e 5 | Pending | Rastrear execuções, versões, métricas e resultados. | — | FR-003, FR-005, NFR-002 |
+| MVP-014 | Geração de evidências | 3 e 5 | Implemented | Rastrear execuções, versões, métricas e resultados. | O relatório local do benchmark registra hashes e status por cenário. A geração de evidência da evolução autônoma fica para o milestone 5. | FR-003, FR-005, NFR-002 |
 | MVP-015 | Publicação com revisão humana | 6 | Pending | Vincular aprovação central ao conteúdo revisado. | — | FR-006 |
 | MVP-016 | Releases imutáveis | 7 | Pending | Recuperar versão publicada e confirmar hash. | — | FR-007 |
 | MVP-017 | Consumer Subscriptions | 8 | Pending | Resolver contextos assinados e versões fixadas. | — | FR-008 |
@@ -30,3 +30,4 @@ Na revisão da [organização física](../architecture/system-design.md#organiza
 | MVP-020 | Execução agendada em GitHub Actions | 9 | Pending | Respeitar limites e isolar falhas por contexto. | — | FR-009, NFR-003 |
 | MVP-021 | Observabilidade | 5 e 10 | Pending | Correlacionar resultados e regressões com dados autorizados. | — | NFR-006 |
 | MVP-022 | Gestão de custo | 4, 5 e 10 | Pending | Aplicar orçamentos e identificar evolução de baixo retorno. | — | NFR-003 |
+| MVP-023 | Live Benchmark com Codex CLI | 3 | Blocked | Executar pelo menos um benchmark autorizado, com provider e grader reais. | A CLI foi inspecionada localmente. A execução depende de autorização e chave dedicada. | FR-003, NFR-002, NFR-004 |

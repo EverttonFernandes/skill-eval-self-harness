@@ -7,7 +7,7 @@
 
 Skills for AI Coding Agents often evolve independently across repositories. Teams duplicate instructions and struggle to tell whether a change improves behavior, preserves existing capabilities, or increases token use and cost. SESH proposes a central platform to create, evaluate, evolve, version, and distribute these Skills for software development.
 
-**Status:** Milestone 2 scope correction is implemented and pending maintainer review. The local catalog discovers Skills and contexts. The Python evaluation engine applies deterministic validators to structured responses. Agent-based evaluation, semantic grading, benchmarking, releases, consumer CLI, and automation are planned.
+**Status:** Milestone 3 is implemented for offline benchmarking and pending live verification. The Python evaluation engine applies deterministic validators to structured responses. The benchmark compares paired Skill conditions and supports a separate semantic grader with Codex. Promotion, releases, consumer CLI, and automation are planned.
 
 ## Local validation
 
@@ -30,6 +30,23 @@ python -m sesh.evaluation > evaluation-results.json
 python -m unittest discover -s tests -v
 ```
 
+## Local benchmark
+
+From the repository root, run the following offline smoke test after installing the package. Its fake provider exercises orchestration without evaluating real Skill behavior. Reports under `artifacts/` are ignored by Git.
+
+```sh
+mkdir -p artifacts
+python -m sesh.benchmarking --runs 1 > artifacts/milestone-3-fake.json
+```
+
+Live mode requires explicit maintainer authorization and a dedicated `CODEX_API_KEY` provided securely in the environment.
+
+```sh
+python -m sesh.benchmarking --context java --skill java-unit-testing --runs 1 \
+  --live --model gpt-6.2-sol --grader-model gpt-6.2-sol --timeout 90 \
+  --max-provider 6 --max-grader 2 > artifacts/milestone-3-live.json
+```
+
 ## Architecture and lifecycle
 
 A proposed modular monolith groups Skills by knowledge and ownership in logical contexts such as `global`, `java`, and `payment-service`. Skills contain instructions and may include references, scripts, and assets. Evals act as behavioral contracts and protect validated capabilities within the coverage of evaluated scenarios.
@@ -47,3 +64,4 @@ The proposed roadmap starts with Skill structure and deterministic Evals, then a
 - [Architecture decisions](docs/adr/README.md) and [specifications](docs/specifications/README.md)
 - [Implementation roadmap](docs/roadmap/implementation-plan.md) and [development instructions](AGENTS.md)
 - [MVP checklist](docs/roadmap/mvp-checklist.md) and [Java unit-testing Skill](contexts/java/skills/java-unit-testing/SKILL.md)
+- [Benchmarking and provider integration](docs/specifications/benchmarking.md)

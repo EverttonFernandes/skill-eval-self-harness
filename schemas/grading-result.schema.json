@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assertion_id", "status", "evidence", "explanation", "limitations"],
+  "properties": {
+    "assertion_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "status": {"enum": ["Passed", "Failed", "Inconclusive"]},
+    "evidence": {"type": "array", "items": {"type": "string", "maxLength": 1000}, "maxItems": 8},
+    "explanation": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "limitations": {"type": "array", "items": {"type": "string", "maxLength": 1000}, "maxItems": 8}
+  }
+}

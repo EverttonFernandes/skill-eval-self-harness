@@ -7,7 +7,7 @@
 
 Skills para AI Coding Agents frequentemente evoluem de forma independente entre repositórios. Equipes duplicam instruções e têm dificuldade para saber se uma mudança melhora o comportamento, preserva capacidades existentes ou aumenta o consumo de tokens e o custo. O SESH propõe uma plataforma central para criar, avaliar, evoluir, versionar e distribuir essas Skills para desenvolvimento de software.
 
-**Status:** A correção de escopo do Milestone 2 foi implementada e aguarda revisão do maintainer. O catálogo local descobre Skills e contextos. O motor Python aplica validators determinísticos a respostas estruturadas. Avaliação com agentes, julgamento semântico, benchmarking, Releases, CLI consumidora e automação estão planejados.
+**Status:** O Milestone 3 foi implementado para benchmarking offline e aguarda verificação real. O motor Python aplica validators determinísticos a respostas estruturadas. O benchmark compara condições pareadas de Skills e pode chamar um grader semântico em sessão separada com Codex. Promoção, Releases, CLI consumidora e automação estão planejadas.
 
 ## Validação local
 
@@ -30,6 +30,23 @@ python -m sesh.evaluation > evaluation-results.json
 python -m unittest discover -s tests -v
 ```
 
+## Benchmark local
+
+Na raiz do repositório e com o pacote instalado, execute o smoke test offline abaixo. O provider simulado exercita a orquestração. O comportamento real da Skill depende de execução com agente. O Git ignora os relatórios em `artifacts/`.
+
+```sh
+mkdir -p artifacts
+python -m sesh.benchmarking --runs 1 > artifacts/milestone-3-fake.json
+```
+
+O modo real requer autorização explícita do maintainer e `CODEX_API_KEY` dedicada, disponibilizada de forma segura no ambiente.
+
+```sh
+python -m sesh.benchmarking --context java --skill java-unit-testing --runs 1 \
+  --live --model gpt-6.2-sol --grader-model gpt-6.2-sol --timeout 90 \
+  --max-provider 6 --max-grader 2 > artifacts/milestone-3-live.json
+```
+
 ## Arquitetura e ciclo de vida
 
 A proposta de Modular Monolith agrupa Skills por conhecimento e responsabilidade em contextos lógicos como `global`, `java` e `payment-service`. Skills contêm instruções e podem incluir referências, scripts e assets. Evals funcionam como contratos comportamentais e protegem capacidades validadas dentro da cobertura dos cenários avaliados.
@@ -47,3 +64,4 @@ O roadmap proposto começa com a estrutura de Skills e Evals determinísticos, d
 - [Decisões arquiteturais](docs/adr/README.md) e [especificações](docs/specifications/README.md)
 - [Roadmap de implementação](docs/roadmap/implementation-plan.md) e [instruções de desenvolvimento](AGENTS.md)
 - [MVP Checklist](docs/roadmap/mvp-checklist.md) e [Skill de testes unitários em Java](contexts/java/skills/java-unit-testing/SKILL.md)
+- [Benchmarking e integração com providers](docs/specifications/benchmarking.md)

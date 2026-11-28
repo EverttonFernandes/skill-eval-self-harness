@@ -8,3 +8,5 @@ Cada especificação define comportamento esperado e aceitação para implementa
 - [Quality Gates](quality-gates.md) — FR-004, NFR-003
 - [Governança de publicação e adoção](governance.md) — FR-006, FR-007, FR-008, NFR-001
 - [Distribuição e atualização](distribution.md) — FR-008, NFR-005
+
+- [Benchmarking e integração com providers](benchmarking.md) — FR-003, NFR-002, NFR-004

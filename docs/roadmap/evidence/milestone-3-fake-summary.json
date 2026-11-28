@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "a012d247-9765-4112-83c6-d1dc93fba2dd",
+  "mode": "skill-vs-no-skill",
+  "execution": "fake",
+  "context_id": "java",
+  "skill_id": "java-unit-testing",
+  "contracts": [
+    {
+      "id": "test-planning",
+      "version": "1.0.0",
+      "sha256": "21522383044edb27b784991ac26cab96a5a2e7f507ad04d1ad996f4bfae9bf92"
+    }
+  ],
+  "calls": {
+    "generation": 6,
+    "grading": 2
+  },
+  "limits": {
+    "generation": 6,
+    "grading": 2,
+    "retries": 0
+  },
+  "metrics": {
+    "baseline": {
+      "quality": {
+        "Passed": 4,
+        "Failed": 1,
+        "Inconclusive": 1,
+        "Error": 0,
+        "Not Executed": 0,
+        "Skipped": 0
+      },
+      "total_assertions": 6,
+      "pass_rate": 0.8,
+      "coverage": 0.8333333333333334,
+      "execution_errors": 0,
+      "generation": {
+        "input_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "output_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cached_input_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "total_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "duration_ms": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "tool_calls": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cost": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        }
+      },
+      "grading": {
+        "input_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "output_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cached_input_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "total_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "duration_ms": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "tool_calls": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cost": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        }
+      }
+    },
+    "candidate": {
+      "quality": {
+        "Passed": 4,
+        "Failed": 1,
+        "Inconclusive": 1,
+        "Error": 0,
+        "Not Executed": 0,
+        "Skipped": 0
+      },
+      "total_assertions": 6,
+      "pass_rate": 0.8,
+      "coverage": 0.8333333333333334,
+      "execution_errors": 0,
+      "generation": {
+        "input_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "output_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cached_input_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "total_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "duration_ms": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "tool_calls": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cost": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        }
+      },
+      "grading": {
+        "input_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "output_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cached_input_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "total_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "duration_ms": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "tool_calls": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cost": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        }
+      }
+    }
+  },
+  "comparison": {
+    "counts": {
+      "improved": 0,
+      "regressed": 0,
+      "preserved": 5,
+      "incomplete": 1,
+      "incompatible": 0
+    },
+    "changes": [],
+    "metric_differences": {
+      "generation": {
+        "input_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "output_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cached_input_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "total_tokens": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "duration_ms": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "tool_calls": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cost": {
+          "observations": 0,
+          "missing": 3,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        }
+      },
+      "grading": {
+        "input_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "output_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cached_input_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "total_tokens": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "duration_ms": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "tool_calls": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        },
+        "cost": {
+          "observations": 0,
+          "missing": 1,
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "stdev": null
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Skill and Reference activation were not observed.",
+    "Costs and financial caps are unavailable. Call limits do not bound provider-internal retries or tool turns.",
+    "Generated code was not compiled or executed.",
+    "Fake provider responses do not establish real Skill behavior."
+  ],
+  "scenarios": [
+    {
+      "id": "structured-plan",
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": "Passed",
+      "candidate": "Passed"
+    },
+    {
+      "id": "invalid-counts",
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": "Failed",
+      "candidate": "Failed"
+    },
+    {
+      "id": "behavioral-judgment",
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": "Inconclusive",
+      "candidate": "Inconclusive"
+    }
+  ]
+}
