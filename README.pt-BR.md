@@ -7,7 +7,19 @@
 
 Skills para AI Coding Agents frequentemente evoluem de forma independente entre repositórios. Equipes duplicam instruções e têm dificuldade para saber se uma mudança melhora o comportamento, preserva capacidades existentes ou aumenta o consumo de tokens e o custo. O SESH propõe uma plataforma central para criar, avaliar, evoluir, versionar e distribuir essas Skills para desenvolvimento de software.
 
-**Status:** Architectural Foundation (Milestone 0). O repositório contém documentação. A plataforma, a CLI e a automação estão planejadas.
+**Status:** O Milestone 1 foi implementado e aguarda revisão do maintainer. O catálogo local em Python descobre e valida estruturalmente Skills e contextos lógicos. A Skill de testes unitários em Java inclui referências condicionais e cenários de Eval em rascunho. A avaliação comportamental, as Releases, a CLI consumidora e a automação estão planejadas.
+
+## Validação local
+
+Com Python 3.11 ou posterior, instale o pacote local no ambiente virtual ativo, execute os testes e inspecione o catálogo do repositório.
+
+```sh
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python -c "from pathlib import Path; from sesh import scan_catalog; c = scan_catalog(Path('contexts')); print(c); raise SystemExit(0 if c.valid else 1)"
+```
+
+O catálogo verifica a estrutura. Os cenários em rascunho ainda não foram executados.
 
 ## Arquitetura e ciclo de vida
 
@@ -25,3 +37,4 @@ O roadmap proposto começa com a estrutura de Skills e Evals determinísticos, d
 - [System Design](docs/architecture/system-design.md) e [fronteiras de domínio](docs/architecture/bounded-contexts.md)
 - [Decisões arquiteturais](docs/adr/README.md) e [especificações](docs/specifications/README.md)
 - [Roadmap de implementação](docs/roadmap/implementation-plan.md) e [instruções de desenvolvimento](AGENTS.md)
+- [MVP Checklist](docs/roadmap/mvp-checklist.md) e [Skill de testes unitários em Java](contexts/java/skills/java-unit-testing/SKILL.md)

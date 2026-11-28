@@ -4,7 +4,7 @@ A sequência é proposta e cada etapa começa após revisão de suas dependênci
 
 Os milestones 1 e 2 entregam validação estrutural e evidência comportamental local. Os milestones 3 e 4 permitem validar políticas com candidatas manuais. A primeira automação autônoma pode então operar em ambiente controlado antes da integração com publicação e distribuição. O milestone 9 depende da validação manual dos fluxos que automatiza. Hardening no milestone 10 complementa proteções presentes desde a primeira execução.
 
-A execução atual termina no Milestone 0. Qualquer avanço depende de aprovação explícita do maintainer.
+O Milestone 1 foi implementado e aguarda revisão do maintainer. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 2 depende de aprovação explícita.
 
 ## Milestone 0 — Fundação do projeto e arquitetura
 
@@ -22,7 +22,7 @@ A execução atual termina no Milestone 0. Qualquer avanço depende de aprovaç�
 - **Objetivo** — Validar o modelo de autoria e descoberta.
 - **Escopo** — Estrutura inicial, metadata, manifestos, referências, dependências e validação.
 - **Dependências** — 0 e aprovação dos ADRs aplicáveis.
-- **Entregáveis** — Uma Skill representativa e validação estrutural determinística.
+- **Entregáveis** — Uma Skill representativa e validação estrutural determinística. Consulte o [contrato implementado](../specifications/skill-lifecycle.md#contrato-estrutural-do-milestone-1) e as evidências no [MVP Checklist](mvp-checklist.md).
 - **Aceitação** — Um manifesto válido permite descoberta e referências inválidas são diagnosticadas.
 - **Riscos** — Acoplar agrupamento de conhecimento à implantação.
 - **Definition of Done** — Verificar descoberta, metadata, colisões e ciclos em fixtures locais. Documentar convenções aprovadas.

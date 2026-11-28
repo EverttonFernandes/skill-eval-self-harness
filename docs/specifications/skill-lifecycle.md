@@ -13,3 +13,23 @@
 ## Rastreabilidade
 
 FR-001, FR-007, NFR-002 no [PRD](../product/prd.md). ADRs [0001](../adr/0001-centralized-skill-management.md), [0003](../adr/0003-logical-skill-contexts.md), [0011](../adr/0011-immutable-versioned-releases.md).
+
+## Contrato estrutural do Milestone 1
+
+O catálogo local recebe o caminho do diretório `contexts/`. Cada entrada desse diretório é um Logical Context de conhecimento. A organização em disco segue `contexts/<context-id>/context.toml` e `contexts/<context-id>/skills/<skill-name>/SKILL.md`. Artefatos opcionais ficam dentro da Skill e podem ser adicionados quando houver conteúdo. Incluir um novo contexto ou Skill nessa estrutura dispensa alterações no código. Logical Contexts mantêm a distinção em relação aos [DDD Bounded Contexts](../architecture/bounded-contexts.md).
+
+| Metadata | Contrato implementado |
+| --- | --- |
+| Contexto | O manifesto TOML exige `id`, `name`, `description` e `schema_version = 1`. O identificador é kebab-case minúsculo e coincide com o nome do diretório. A versão descreve o schema do manifesto. Ownership e compatibilidade do contexto ficam abertos até existir um uso concreto. |
+| Agent Skill | `SKILL.md` é UTF-8, com frontmatter YAML delimitado por `---`, corpo Markdown e campos obrigatórios `name` e `description`. O nome tem até 64 caracteres, usa kebab-case minúsculo e coincide com o diretório. A descrição tem até 1024 caracteres. O parser aceita campos adicionais de texto, carrega só os dois campos básicos e rejeita chaves duplicadas, aliases, anchors e tags explícitas. |
+| SESH | O manifesto pode declarar `[dependencies]` com listas de nomes de Skills por Skill do próprio contexto. Os nomes são únicos no catálogo e as dependências podem cruzar contextos. Destino ausente ou ambíguo, proprietário ausente e ciclos invalidam o catálogo. |
+| Evaluation | Os Draft Eval Definitions e a fixture sintética da Skill Java ficam em `evals/`. São material de planejamento para o contrato do Milestone 2. |
+| Release | Identidade, manifesto de Release, SemVer e evidências de publicação seguem o fluxo proposto de milestones posteriores. |
+
+`scan_catalog(Path(...))` retorna um snapshot válido de contextos e Skills ou diagnósticos com caminho relativo, código e mensagem em ordem determinística. O catálogo verifica a existência e o tipo de arquivos apontados por links e imagens CommonMark no `SKILL.md`, incluindo links por referência. O corpo fica separado da metadata, e as referências retornam como caminhos. O consumidor pode escolher a leitura de referências com base na necessidade da tarefa.
+
+Links relativos permanecem dentro do diretório da Skill. O catálogo rejeita travessia, caminhos absolutos, symlinks nos caminhos usados e arquivos especiais. Links externos HTTP, HTTPS e mailto ficam sem resolução. Fragmentos, links HTML e referências transitivas ficam fora da validação inicial. A leitura tem limites de 1 MiB por manifesto ou `SKILL.md` e 8192 caracteres por frontmatter. O checkout deve permanecer estável durante a leitura. Os testes atuais cobrem o filesystem local em Linux. Compatibilidade com providers e seus formatos adicionais permanece pendente de validação.
+
+### Escolhas locais para revisão
+
+Python 3.11+ permite usar `tomllib`, e `unittest` evita uma dependência exclusiva de testes. `pyproject.toml` usa setuptools e pip, com PyYAML para interpretar YAML e markdown-it-py para extrair links CommonMark sem heurísticas sobre blocos de código. Um subconjunto escrito à mão reduziria dependências, com custo de manter parsers e menor cobertura de formatos. A política de formatter e linter permanece proposta para revisão quando houver automação que justifique adotá-la. A descoberta baseada em contexto e o contrato de schema inicial são reversíveis. O status dos ADRs 0001–0003 permanece `Proposed`.
