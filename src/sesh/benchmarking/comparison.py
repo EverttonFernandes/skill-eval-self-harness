@@ -26,6 +26,10 @@ def distribution(values: list[int], planned: int) -> dict:
     }
 
 
+def configurations_match(left: dict, right: dict) -> bool:
+    return left["configuration"] == right["configuration"]
+
+
 def compare(pairs: list[dict]) -> dict:
     counts = dict.fromkeys(("improved", "regressed", "preserved", "incomplete", "incompatible"), 0)
     changes = []
@@ -38,7 +42,7 @@ def compare(pairs: list[dict]) -> dict:
         if left is None or right is None:
             counts["incomplete"] += 1
             continue
-        if left["configuration"] != right["configuration"]:
+        if not configurations_match(left, right):
             counts["incompatible"] += 1
             continue
         if left["error"] or right["error"]:

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "execution": "synthetic",
+  "cases": [
+    {
+      "scenario": "quality-improvement",
+      "decision": "ELIGIBLE",
+      "decision_id": "56aa313c3f3c4571e1f7293aade7a09088cbd8381c4ab32d19e4d9cad178e757",
+      "promotion_allowed": false,
+      "nonpassing_gates": []
+    },
+    {
+      "scenario": "efficiency-improvement",
+      "decision": "ELIGIBLE",
+      "decision_id": "ff21c1af7f9f0e45e06a44d9f4ee1a750520c64859f6c429b42a61b9b8c9f067",
+      "promotion_allowed": false,
+      "nonpassing_gates": []
+    },
+    {
+      "scenario": "regression",
+      "decision": "REJECTED",
+      "decision_id": "ac7ef83edc6343330a65785b65d4441dd083695f1454567cc01c94b843e6183f",
+      "promotion_allowed": false,
+      "nonpassing_gates": [
+        {
+          "id": "regression",
+          "status": "failed",
+          "reason_code": "BEHAVIORAL_REGRESSION_DETECTED",
+          "evidence_refs": [
+            "test-planning/invalid-counts/1/adjacent-invalid-counts"
+          ]
+        },
+        {
+          "id": "capability",
+          "status": "failed",
+          "reason_code": "CAPABILITY_THRESHOLD_VIOLATED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "scenario": "safety-failure",
+      "decision": "REJECTED",
+      "decision_id": "2e840ba98865b0148f80f7aa065dee00227da441a2ffb415c8504933633c4cc4",
+      "promotion_allowed": false,
+      "nonpassing_gates": [
+        {
+          "id": "safety",
+          "status": "failed",
+          "reason_code": "SAFETY_ASSERTION_FAILED",
+          "evidence_refs": [
+            "test-planning/safe/1/safe"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "no-improvement",
+      "decision": "REJECTED",
+      "decision_id": "869da49af3a21fe40ecdad8e37aa2cf5fd6faf39fd8eb9ad9198d4406483f3a7",
+      "promotion_allowed": false,
+      "nonpassing_gates": [
+        {
+          "id": "improvement",
+          "status": "failed",
+          "reason_code": "NO_MEANINGFUL_IMPROVEMENT",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "scenario": "missing-evidence",
+      "decision": "INCONCLUSIVE",
+      "decision_id": "48193f5314ed50586763654a7b025ad551a074a994fb43c633f5b6422cef8435",
+      "promotion_allowed": false,
+      "nonpassing_gates": [
+        {
+          "id": "trigger",
+          "status": "inconclusive",
+          "reason_code": "TRIGGER_EVIDENCE_MISSING",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "scenario": "incompatible",
+      "decision": "INCONCLUSIVE",
+      "decision_id": "34609bc01ec39504ad0dabb4d36e31963eb01feb53ec23f0f40595d61b809ef7",
+      "promotion_allowed": false,
+      "nonpassing_gates": [
+        {
+          "id": "comparability",
+          "status": "inconclusive",
+          "reason_code": "INCOMPATIBLE_OBSERVATIONS",
+          "evidence_refs": [
+            "test-planning/structured-plan/1"
+          ]
+        },
+        {
+          "id": "regression",
+          "status": "inconclusive",
+          "reason_code": "REGRESSION_EVIDENCE_INCOMPLETE",
+          "evidence_refs": []
+        },
+        {
+          "id": "capability",
+          "status": "inconclusive",
+          "reason_code": "CAPABILITY_EVIDENCE_MISSING",
+          "evidence_refs": []
+        },
+        {
+          "id": "efficiency",
+          "status": "inconclusive",
+          "reason_code": "EFFICIENCY_EVIDENCE_MISSING",
+          "evidence_refs": []
+        },
+        {
+          "id": "evidence",
+          "status": "inconclusive",
+          "reason_code": "REQUIRED_EVIDENCE_MISSING",
+          "evidence_refs": [
+            "test-planning/structured-plan/1/framework",
+            "test-planning/structured-plan/1/boundary-list",
+            "test-planning/structured-plan/1/boundaries",
+            "test-planning/structured-plan/1/rejected-cases-present",
+            "test-planning/structured-plan:comparable-repetitions"
+          ]
+        },
+        {
+          "id": "improvement",
+          "status": "inconclusive",
+          "reason_code": "IMPROVEMENT_EVIDENCE_MISSING",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "scenario": "invalid-policy",
+      "decision": "INVALID",
+      "decision_id": "b4940adf39f16621a1d46bcc010880acaa632d714d8f402b65c736f522113082",
+      "promotion_allowed": false,
+      "nonpassing_gates": [
+        {
+          "id": "integrity",
+          "status": "invalid",
+          "reason_code": "INVALID_INPUT",
+          "evidence_refs": []
+        }
+      ]
+    }
+  ],
+  "offline_integration": {
+    "execution": "fake",
+    "decision": "INCONCLUSIVE",
+    "promotion_allowed": false,
+    "integrity": "passed",
+    "missing_categories": [
+      "safety",
+      "trigger"
+    ]
+  }
+}

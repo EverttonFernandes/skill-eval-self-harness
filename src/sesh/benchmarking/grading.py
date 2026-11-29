@@ -26,6 +26,17 @@ def grading_prompt(
     )
 
 
+def check_grounding(verdict: dict, response: object) -> None:
+    """Require decisive evidence to quote the supplied response."""
+    if verdict["status"] == "Inconclusive":
+        return
+    text = response if isinstance(response, str) else json.dumps(response, sort_keys=True)
+    if not verdict["evidence"] or any(
+        not quote.strip() or quote not in text for quote in verdict["evidence"]
+    ):
+        raise EvaluationInputError("Decisive grading evidence must quote the supplied response.")
+
+
 def grade(
     provider: AgentProvider,
     model: str,
@@ -36,6 +47,8 @@ def grade(
     scenario: dict,
     assertion: dict,
     response: object,
+    *,
+    candidate_response_sha256: str,
 ) -> tuple[dict, dict]:
     prompt = grading_prompt(instructions, template, scenario, assertion, response)
     with tempfile.TemporaryDirectory(prefix="sesh-grading-") as directory:
@@ -66,18 +79,21 @@ def grade(
         "events": result.events,
         "error": result.error,
         "prompt_sha256": digest(prompt.encode()),
+        "candidate_response_sha256": candidate_response_sha256,
     }
     entry = {"id": assertion["id"], "kind": "semantic"}
     if result.error or result.response is None:
         evidence["error"] = result.error or "missing-grade"
         return {**entry, "status": "Error", "diagnostic": evidence["error"]}, evidence
-    evidence["response_sha256"] = digest(result.response.encode())
     try:
-        verdict = parse_json(result.response.encode())
+        raw = result.response.encode()
+        evidence["response_sha256"] = digest(raw)
+        verdict = parse_json(raw)
         validate(schema, verdict)
         if verdict["assertion_id"] != assertion["id"]:
             raise EvaluationInputError("Grading assertion identifier mismatch.")
-    except EvaluationInputError:
+        check_grounding(verdict, response)
+    except (EvaluationInputError, UnicodeEncodeError):
         evidence["error"] = "invalid-grade"
         return {**entry, "status": "Error", "diagnostic": "invalid-grade"}, evidence
     # Keep the grader's rationale in the local, ignored report, where it remains reviewable.

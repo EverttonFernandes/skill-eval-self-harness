@@ -1,0 +1,25 @@
+schema_version: 1
+id: default-skill-promotion
+version: 1.0.0
+missing_required_evidence: inconclusive
+gates:
+  evidence:
+    min_runs: 3
+    required_categories: [capability, regression, safety, trigger]
+  capability:
+    required: true
+    min_pass_rate: 0.95
+    max_quality_drop: 0.0
+  trigger:
+    required: true
+    min_precision: 0.95
+    min_recall: 0.95
+  efficiency:
+    required: true
+    max_increase:
+      generation.total_tokens: 0.0
+improvement:
+  operator: any
+  criteria:
+    quality_pass_rate: 0.02
+    generation.total_tokens: 0.10

@@ -2,6 +2,7 @@
 
 import json
 import tempfile
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from string import Template
@@ -21,6 +22,7 @@ from sesh.providers import AgentProvider, AgentRequest
 
 from .comparison import aggregate, compare
 from .grading import grade
+from .replay import reserve_replay, write_replay
 from .workspace import Snapshot, resolve_skill, snapshot
 
 
@@ -34,6 +36,8 @@ def benchmark(
     grader_model: str,
     mode: str = "skill-vs-no-skill",
     champion_catalog: Path | None = None,
+    candidate_catalog: Path | None = None,
+    replay_path: Path | None = None,
     runs: int = 1,
     timeout: int = 90,
     max_provider: int = 6,
@@ -54,7 +58,7 @@ def benchmark(
 
     root = root.absolute()
     skill = resolve_skill(root / "contexts", context, skill_id)
-    candidate = snapshot(skill)
+    candidate = snapshot(resolve_skill(candidate_catalog, context, skill_id) if candidate_catalog else skill)
     baseline = snapshot(resolve_skill(champion_catalog, context, skill_id)) if champion_catalog else None
     schemas = root / "schemas"
     contracts = discover_contracts(
@@ -90,6 +94,7 @@ def benchmark(
     pairs = []
     calls = {"generation": 0, "grading": 0}
     stopped = None
+    replay: dict[str, str] = {}
 
     def execute(case: dict, available: Snapshot | None, config: dict) -> dict:
         nonlocal stopped
@@ -104,8 +109,10 @@ def benchmark(
             "metrics": output.metrics,
             "events": output.events,
             "skill_available": available is not None,
-            "activation_observed": None,
-            "reference_load_observed": None,
+            "activation_observed": output.activation.observed if output.activation else None,
+            "activation_source": output.activation.source if output.activation else None,
+            "reference_load_observed": output.reference_load.observed if output.reference_load else None,
+            "reference_load_source": output.reference_load.source if output.reference_load else None,
         }
         record: dict[str, Any] = {
             "configuration": config,
@@ -120,13 +127,16 @@ def benchmark(
         if output.response is None:
             record["error"] = "missing-response"
             return record
-        response_bytes = output.response.encode()
-        generation["response_sha256"] = digest(response_bytes)
         try:
+            response_bytes = output.response.encode()
             response = parse_json(response_bytes)
-        except EvaluationInputError:
+        except (EvaluationInputError, UnicodeEncodeError):
             record["error"] = "invalid-response-json"
             return record
+        response_hash = digest(response_bytes)
+        generation["response_sha256"] = response_hash
+        if replay_path is not None:
+            replay[response_hash] = output.response
 
         def semantic(assertion: dict) -> dict:
             nonlocal stopped
@@ -148,6 +158,7 @@ def benchmark(
                 case,
                 assertion,
                 response,
+                candidate_response_sha256=response_hash,
             )
             record["grading"].append(evidence)
             if evidence["error"] not in (None, "invalid-grade"):
@@ -157,30 +168,36 @@ def benchmark(
         record["evaluation"] = evaluate_scenario(case, response, grade=semantic)
         return record
 
-    for run in range(1, runs + 1):
-        for case_index, (contract, case) in enumerate(cases):
-            order = (
-                ("baseline", "candidate") if (run - 1 + case_index) % 2 == 0 else ("candidate", "baseline")
-            )
-            keys = {
-                **configuration,
-                "contract_sha256": contract.sha256,
-                "prompt_sha256": digest(case["prompt"].encode()),
-            }
-            pair = {
-                "run": run,
-                "contract": contract.document["id"],
-                "scenario": case["id"],
-                "order": order,
-                "assertions_expected": len(case["assertions"]),
-                "grading_expected": sum(row["kind"] == "semantic" for row in case["assertions"]),
-                "baseline": None,
-                "candidate": None,
-            }
-            for arm in order:
-                if not stopped:
-                    pair[arm] = execute(case, baseline if arm == "baseline" else candidate, keys.copy())
-            pairs.append(pair)
+    replay_output = reserve_replay(replay_path) if replay_path is not None else nullcontext()
+    with replay_output as stream:
+        for run in range(1, runs + 1):
+            for case_index, (contract, case) in enumerate(cases):
+                order = (
+                    ("baseline", "candidate")
+                    if (run - 1 + case_index) % 2 == 0
+                    else ("candidate", "baseline")
+                )
+                keys = {
+                    **configuration,
+                    "contract_sha256": contract.sha256,
+                    "prompt_sha256": digest(case["prompt"].encode()),
+                }
+                pair = {
+                    "run": run,
+                    "contract": contract.document["id"],
+                    "scenario": case["id"],
+                    "order": order,
+                    "assertions_expected": len(case["assertions"]),
+                    "grading_expected": sum(row["kind"] == "semantic" for row in case["assertions"]),
+                    "baseline": None,
+                    "candidate": None,
+                }
+                for arm in order:
+                    if not stopped:
+                        pair[arm] = execute(case, baseline if arm == "baseline" else candidate, keys.copy())
+                pairs.append(pair)
+        if stream is not None:
+            write_replay(stream, replay)
     return {
         "schema_version": 1,
         "benchmark_id": str(uuid4()),
@@ -205,7 +222,7 @@ def benchmark(
         "metrics": {arm: aggregate(pairs, arm) for arm in ("baseline", "candidate")},
         "comparison": compare(pairs),
         "limitations": [
-            "Skill and Reference activation were not observed.",
+            "Skill activation and Reference loading are unknown unless supported telemetry was observed.",
             "Costs and financial caps are unavailable. Call limits do not bound provider-internal retries or tool turns.",
             "Generated code was not compiled or executed.",
             (

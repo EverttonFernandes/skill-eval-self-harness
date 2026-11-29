@@ -10,7 +10,7 @@ O [AGENTS.md](../../AGENTS.md) encaminha para a Skill aplicável. Alterações d
 
 ## Execução local e em Pull Requests
 
-Use um ambiente virtual limpo. O workflow de Pull Request usa Linux e Python 3.14.4. O código e o mypy mantêm Python 3.11 como alvo de compatibilidade. As dependências diretas de qualidade estão fixadas no `pyproject.toml`, com versões transitivas verificadas no ambiente de CI em `scripts/quality-constraints.txt`. Atualizações dessas versões exigem nova execução dos gates e revisão do diff.
+Use um ambiente virtual limpo. O workflow de Pull Request usa Linux e Python 3.14.4. O código e o mypy mantêm Python 3.11 como alvo de compatibilidade. As dependências diretas de qualidade estão fixadas no `pyproject.toml`, com versões transitivas verificadas localmente no ambiente-alvo de CI em `scripts/quality-constraints.txt`. Atualizações dessas versões exigem nova execução dos gates e revisão do diff.
 
 ```sh
 python -m pip install --constraint scripts/quality-constraints.txt -e '.[quality]'

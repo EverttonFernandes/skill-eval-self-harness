@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "quality-gate-benchmark",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "benchmark_id",
+    "mode",
+    "execution",
+    "context_id",
+    "skill_id",
+    "runs",
+    "configuration",
+    "baseline",
+    "candidate",
+    "contracts",
+    "pairs",
+    "stopped"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "benchmark_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "mode": {
+      "enum": [
+        "skill-vs-no-skill",
+        "champion-challenger"
+      ]
+    },
+    "execution": {
+      "enum": [
+        "live",
+        "fake",
+        "fixture",
+        "dry-run"
+      ]
+    },
+    "context_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+    },
+    "skill_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+    },
+    "runs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "provider",
+        "provider_version",
+        "model",
+        "grader_model",
+        "task_transport",
+        "activation_mode",
+        "permissions",
+        "task_template_sha256",
+        "grader_template_sha256",
+        "grader_instructions_sha256",
+        "grader_schema_sha256",
+        "timeout_seconds"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "provider_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "grader_model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "task_transport": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "activation_mode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "permissions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "task_template_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "grader_template_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "grader_instructions_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "grader_schema_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        }
+      }
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/snapshot"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidate": {
+      "$ref": "#/$defs/snapshot"
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sha256",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "contract",
+          "scenario",
+          "run",
+          "assertions_expected",
+          "grading_expected",
+          "baseline",
+          "candidate"
+        ],
+        "properties": {
+          "contract": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+          },
+          "scenario": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+          },
+          "run": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "assertions_expected": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "grading_expected": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/arm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/arm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "maxItems": 20480
+    },
+    "stopped": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "configuration",
+        "generation",
+        "grading",
+        "evaluation",
+        "error"
+      ],
+      "properties": {
+        "configuration": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "contract_sha256",
+            "prompt_sha256"
+          ],
+          "properties": {
+            "contract_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "prompt_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            }
+          }
+        },
+        "generation": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "metrics",
+            "skill_available",
+            "activation_observed"
+          ],
+          "properties": {
+            "metrics": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "total_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                },
+                "input_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                },
+                "output_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                },
+                "cached_input_tokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                },
+                "tool_calls": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000000.0
+                }
+              }
+            },
+            "response_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "skill_available": {
+              "type": "boolean"
+            },
+            "activation_observed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "activation_source": {
+              "enum": [
+                "provider-event",
+                "fixture",
+                null
+              ]
+            },
+            "reference_load_source": {
+              "enum": [
+                "provider-event",
+                "fixture",
+                null
+              ]
+            }
+          }
+        },
+        "grading": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "assertion",
+              "metrics",
+              "error"
+            ],
+            "properties": {
+              "assertion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+              },
+              "metrics": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "total_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "input_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "output_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "cached_input_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "duration_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "tool_calls": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "cost": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000000.0
+                  }
+                }
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "prompt_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "response_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "candidate_response_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            }
+          },
+          "maxItems": 32
+        },
+        "evaluation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "category",
+                "criticality",
+                "prompt_sha256",
+                "status",
+                "assertions"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+                },
+                "category": {
+                  "enum": [
+                    "behavioral",
+                    "capability",
+                    "regression",
+                    "trigger",
+                    "safety",
+                    "efficiency",
+                    "integration"
+                  ]
+                },
+                "criticality": {
+                  "enum": [
+                    "required",
+                    "informational"
+                  ]
+                },
+                "prompt_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "status": {
+                  "enum": [
+                    "Passed",
+                    "Failed",
+                    "Error",
+                    "Not Executed",
+                    "Inconclusive",
+                    "Skipped"
+                  ]
+                },
+                "assertions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "kind",
+                      "status"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+                      },
+                      "kind": {
+                        "enum": [
+                          "deterministic",
+                          "semantic"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "Passed",
+                          "Failed",
+                          "Error",
+                          "Not Executed",
+                          "Inconclusive",
+                          "Skipped"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 1,
+                  "maxItems": 32
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "sha256",
+        "files"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "files": {
+          "type": "object",
+          "required": [
+            "SKILL.md"
+          ],
+          "maxProperties": 400,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "skill_bytes": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000000.0
+        },
+        "reference_bytes": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000000.0
+        },
+        "file_count": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000000.0
+        }
+      }
+    }
+  }
+}

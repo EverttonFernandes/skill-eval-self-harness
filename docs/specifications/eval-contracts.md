@@ -43,9 +43,9 @@ O motor local recebe respostas JSON já fornecidas. O fluxo de catálogo, valida
 | `field-exists` | Verifica a presença de um campo, distinguindo campo ausente de valor JSON `null`. |
 | `field-type` | Compara o tipo JSON observado ao tipo esperado. |
 | `field-equals` | Compara os valores por sua representação JSON normalizada após parsing, com ordenação de chaves e ordem de listas preservada. Booleanos ficam distintos de números. Números fracionários seguem a precisão do parser Python. |
-| Semântica | Armazena o critério em inglês e registra `Not Executed` com diagnóstico. O Grader Agent futuro deverá receber o prompt, a resposta, o comportamento esperado e o critério. |
+| Semântica | Armazena o critério em inglês e registra `Not Executed` com diagnóstico. No benchmark, o grader independente recebe o prompt, a resposta, o comportamento esperado e o critério. |
 
-O caminho de uma assertion objetiva é uma lista de chaves de objetos. A lista vazia aponta para a resposta completa. Referências a posições de arrays ficam fora do contrato atual. A evidência registra presença, tipo observado e resultado da comparação. Valores da resposta permanecem no bundle original.
+O caminho de uma assertion objetiva é uma lista de chaves de objetos. A lista vazia aponta para a resposta completa. Referências a posições de arrays ficam fora do contrato atual. A evidência registra presença, tipo observado e resultado da comparação. Para igualdade, registra também o SHA-256 da representação JSON do valor observado quando presente. Valores da resposta permanecem no bundle original.
 
 ### Execução e limites
 

@@ -12,6 +12,7 @@ O SESH gerencia artefatos usados por AI Coding Agents durante o desenvolvimento.
 | `src/sesh/` | Pacote Python com os módulos compartilhados e executáveis da plataforma. No Milestone 1, reúne a descoberta do catálogo e a validação estrutural. |
 | `agents/` e `prompts/` | Instruções versionadas dos agentes do produto e templates para a orquestração. |
 | `artifacts/` | Relatórios locais de execução fora do Git. |
+| `policies/` | Promotion Policies declarativas, selecionadas por um avaliador autorizado. |
 | `schemas/` | JSON Schemas compartilhados dos contratos e resultados de avaliação. |
 | `tests/` | Testes automatizados da plataforma, incluindo fixtures de teste isoladas. |
 | `docs/` | Documentação de produto e arquitetura, Specifications, ADRs e governança. |
@@ -46,7 +47,7 @@ O Milestone 2 integra o catálogo ao Eval Engine local. O runner resolve a Skill
 
 O Milestone 3 acrescenta comparação pareada de snapshots ou comparação com um workspace sem Skill. O Benchmark Engine integra o Codex por um adapter, reutiliza as assertions do Eval Engine e delega critérios semânticos a um grader independente. Consulte a [Specification de Benchmarking](../specifications/benchmarking.md).
 
-A autoria produz um snapshot da Skill. O Eval Engine combina snapshots e Evaluation Contracts versionados e retorna dados de execução. O Benchmark Engine compara Champion e Challenger, ou usa um controle justificado para uma Skill nova. O Self-Harness Engine usa diagnósticos autorizados para gerar candidatas. O Quality Gate Engine avalia evidências semânticas e determinísticas já coletadas sob política versionada. Uma candidata elegível segue para revisão humana. Após aprovação e merge, Release Management verifica o conteúdo autorizado e publica. A descoberta da Release pode iniciar uma atualização apenas por ação ou configuração explícita do consumidor. Evidência, revisão e hashes ligam os fluxos.
+A autoria produz um snapshot da Skill. O Eval Engine combina snapshots e Evaluation Contracts versionados e retorna dados de execução. O Benchmark Engine compara Champion e Challenger, ou usa um controle justificado para uma Skill nova. O Self-Harness Engine usa diagnósticos autorizados para gerar candidatas. O Quality Gate Engine avalia evidências semânticas e determinísticas já coletadas sob política versionada. O Milestone 4 introduz a [decisão determinística](../specifications/quality-gates.md) com verificação de comparabilidade e integridade e bloqueio de evidência simulada para promoção real. Uma candidata elegível segue para revisão humana. Após aprovação e merge, Release Management verifica o conteúdo autorizado e publica. A descoberta da Release pode iniciar uma atualização apenas por ação ou configuração explícita do consumidor. Evidência, revisão e hashes ligam os fluxos.
 
 Os diagramas detalham [contexto](diagrams/system-context.md), [componentes](diagrams/component-architecture.md), [ciclo da Skill](diagrams/skill-lifecycle.md), [evolução](diagrams/self-harness-workflow.md), [avaliação](diagrams/evaluation-workflow.md), [publicação](diagrams/publication-workflow.md) e [adoção](diagrams/adoption-workflow.md).
 

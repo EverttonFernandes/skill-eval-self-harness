@@ -53,6 +53,10 @@ def main() -> int:
         "--mode", choices=("skill-vs-no-skill", "champion-challenger"), default="skill-vs-no-skill"
     )
     parser.add_argument("--champion-catalog", type=Path)
+    parser.add_argument("--candidate-catalog", type=Path)
+    parser.add_argument(
+        "--replay", type=Path, help="Explicitly export authorized responses to a new private file."
+    )
     parser.add_argument("--live", action="store_true", help="Opt in to live Codex calls after authorization.")
     parser.add_argument("--model")
     parser.add_argument("--grader-model")
@@ -75,6 +79,8 @@ def main() -> int:
             grader_model=args.grader_model or "fake",
             mode=args.mode,
             champion_catalog=args.champion_catalog,
+            candidate_catalog=args.candidate_catalog,
+            replay_path=args.replay,
             runs=args.runs,
             timeout=args.timeout,
             max_provider=args.max_provider,

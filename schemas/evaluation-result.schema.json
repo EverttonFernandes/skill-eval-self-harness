@@ -313,6 +313,12 @@
             },
             "matched": {
               "type": "boolean"
+            },
+            "value_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
             }
           }
         },

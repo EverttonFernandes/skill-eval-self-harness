@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "promotion-policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "missing_required_evidence",
+    "gates",
+    "improvement"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])"
+    },
+    "missing_required_evidence": {
+      "const": "inconclusive"
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "capability",
+        "trigger",
+        "efficiency"
+      ],
+      "properties": {
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min_runs",
+            "required_categories"
+          ],
+          "properties": {
+            "min_runs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "required_categories": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "behavioral",
+                  "capability",
+                  "regression",
+                  "trigger",
+                  "safety",
+                  "efficiency",
+                  "integration"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "capability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "min_pass_rate",
+            "max_quality_drop"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "min_pass_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_quality_drop": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "min_precision",
+            "min_recall"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "min_precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "min_recall": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "efficiency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "max_increase"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "max_increase": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "generation.total_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "generation.input_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "generation.output_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "generation.cached_input_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "generation.duration_ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "generation.tool_calls": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "generation.cost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.total_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.input_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.output_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.cached_input_tokens": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.duration_ms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.tool_calls": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grading.cost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "snapshot.skill_bytes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "snapshot.reference_bytes": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "snapshot.file_count": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "minProperties": 1
+            }
+          }
+        }
+      }
+    },
+    "improvement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operator",
+        "criteria"
+      ],
+      "properties": {
+        "operator": {
+          "enum": [
+            "any",
+            "all"
+          ]
+        },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "quality_pass_rate": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "generation.total_tokens": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "generation.duration_ms": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "generation.cost": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "snapshot.skill_bytes": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "minProperties": 1
+        }
+      }
+    }
+  }
+}

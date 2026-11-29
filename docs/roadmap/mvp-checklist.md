@@ -18,10 +18,10 @@ Na revisão da [organização física](../architecture/system-design.md#organiza
 | MVP-008 | Baseline Execution | 3 | Implemented | Executar Champion ou controle justificado para Skill nova. | [Teste de isolamento local](../../tests/benchmarking/test_benchmark.py) e [adapter Codex](../../src/sesh/providers/codex.py). Verificação real bloqueada no MVP-023. | FR-003 |
 | MVP-009 | Champion/Challenger Comparison | 3 | Implemented | Comparar métricas sob condições equivalentes. | Testes locais exercitam snapshots explícitos, condições incompatíveis e regressão. | FR-003, NFR-002 |
 | MVP-010 | Benchmarking | 3 | Implemented | Registrar repetições, cobertura e variabilidade. | [Resumo da execução simulada](evidence/milestone-3-fake-summary.json), assertions determinísticas e grading em sessão separada. | FR-003, NFR-002 |
-| MVP-011 | Quality Gates | 4 | Pending | Aplicar política versionada de modo determinístico. | — | FR-004, NFR-003 |
+| MVP-011 | Quality Gates | 4 | Implemented | Aplicar política versionada de modo determinístico. | [Casos A–H](evidence/milestone-4-quality-gates.json) e [integração offline](../../tests/integration/test_quality_gate_cli.py) passaram no recorte controlado. O [Fix 1](evidence/milestone-fix-1.md) exercitou as correções identificadas na [auditoria](evidence/milestone-audit-0-4.md). O progresso permanece limitado à evidência offline e à revisão. | FR-004, NFR-003 |
 | MVP-012 | Evolução autônoma de Skills | 5 | Pending | Criar candidata e terminar no limite configurado. | — | FR-005 |
-| MVP-013 | Candidate Rejection | 5 | Pending | Rejeitar candidata sem ganho elegível e preservar o Champion. | — | FR-004, FR-005 |
-| MVP-014 | Geração de evidências | 3 e 5 | Implemented | Rastrear execuções, versões, métricas e resultados. | O relatório local do benchmark registra hashes e status por cenário. A geração de evidência da evolução autônoma fica para o milestone 5. | FR-003, FR-005, NFR-002 |
+| MVP-013 | Candidate Rejection | 5 | Pending | Rejeitar candidata sem ganho elegível e preservar o Champion no Self-Harness Evolution Loop. | MVP-011 decide elegibilidade; o loop ainda está pendente. | FR-004, FR-005 |
+| MVP-014 | Geração de evidências | 3 e 5 | Implemented | Rastrear execuções, versões, métricas e resultados. | Relatórios do benchmark e de [Quality Gates](evidence/milestone-4-quality-gates.json) registram hashes, status e razões. A evidência do loop autônomo permanece pendente. | FR-003, FR-005, NFR-002 |
 | MVP-015 | Publicação com revisão humana | 6 | Pending | Vincular aprovação central ao conteúdo revisado. | — | FR-006 |
 | MVP-016 | Releases imutáveis | 7 | Pending | Recuperar versão publicada e confirmar hash. | — | FR-007 |
 | MVP-017 | Consumer Subscriptions | 8 | Pending | Resolver contextos assinados e versões fixadas. | — | FR-008 |
@@ -30,4 +30,12 @@ Na revisão da [organização física](../architecture/system-design.md#organiza
 | MVP-020 | Execução agendada em GitHub Actions | 9 | Pending | Respeitar limites e isolar falhas por contexto. | — | FR-009, NFR-003 |
 | MVP-021 | Observabilidade | 5 e 10 | Pending | Correlacionar resultados e regressões com dados autorizados. | — | NFR-006 |
 | MVP-022 | Gestão de custo | 4, 5 e 10 | Pending | Aplicar orçamentos e identificar evolução de baixo retorno. | — | NFR-003 |
-| MVP-023 | Live Benchmark com Codex CLI | 3 | Blocked | Executar pelo menos um benchmark autorizado, com provider e grader reais. | A CLI foi inspecionada localmente. A execução depende de autorização e chave dedicada. | FR-003, NFR-002, NFR-004 |
+| MVP-023 | Live Benchmark com Codex CLI | 3 | Blocked | Executar pelo menos um benchmark autorizado, com provider e grader reais. | A CLI foi inspecionada localmente. O smoke depende de autorização e chave dedicada. A propagação de telemetria foi testada com provider simulado. Trigger em execução real ainda depende de sinal observável ou de método alternativo aprovado. | FR-003, NFR-002, NFR-004 |
+| MVP-024 | Evolução autônoma da primeira Skill | 5 | Pending | Evoluir `java-unit-testing` com loop limitado e decisão baseada em benchmark. | — | FR-003, FR-005 |
+| MVP-025 | Segunda Skill criada com Evals | 5–7 | Pending | Incluir a segunda Skill e seus contratos de avaliação na mesma entrega. | — | FR-001, FR-002 |
+| MVP-026 | Coexistência e Multi-Skill Evals | 5–7 | Pending | Duas Skills coexistem; casos Trigger positivos e negativos e End-to-End Evals verificam Expected Outputs e ativações observadas. | — | FR-001, FR-002, FR-003 |
+| MVP-027 | Importação de Skills do Clinic AI | 5–8 | Pending | Importar Skills existentes com autorização e registrar origem e compatibilidade. | — | FR-001 |
+| MVP-028 | Evolução de Skills importadas | 5–8 | Pending | Evoluir cópias importadas com contratos e gates do SESH e manter histórico. | — | FR-002, FR-005 |
+| MVP-029 | Publicação aprovada das Skills do piloto | 6–7 | Pending | Vincular a aprovação humana aos hashes e às versões imutáveis publicadas. | — | FR-006, FR-007 |
+| MVP-030 | Adoção opcional pelo Clinic AI | 8 | Pending | Permitir ao Clinic AI adotar versões específicas e globais com aprovação própria. | — | FR-008 |
+| MVP-031 | Rollback no Clinic AI | 8 | Pending | Restaurar versões anteriormente adotadas e verificar integridade do estado restaurado. | — | FR-008, NFR-005 |

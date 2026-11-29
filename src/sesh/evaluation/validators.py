@@ -3,6 +3,8 @@
 import json
 from typing import Any
 
+from .contracts import digest
+
 JSON_TYPES = {
     dict: "object",
     list: "array",
@@ -20,6 +22,11 @@ def _lookup(response: Any, path: list[str]) -> tuple[bool, Any]:
             return False, None
         response = response[field]
     return True, response
+
+
+def value_digest(value: Any) -> str:
+    """Fingerprint the JSON representation used by exact equality."""
+    return digest(json.dumps(value, sort_keys=True).encode())
 
 
 def evaluate_assertion(assertion: dict, response: Any) -> dict:
@@ -41,7 +48,8 @@ def evaluate_assertion(assertion: dict, response: Any) -> dict:
     elif present and validator == "field-equals":
         try:
             # Canonical key order and explicit JSON types avoid Python's True == 1.
-            matched = json.dumps(value, sort_keys=True) == json.dumps(assertion["expected"], sort_keys=True)
+            observation["value_sha256"] = value_digest(value)
+            matched = observation["value_sha256"] == value_digest(assertion["expected"])
         except RecursionError:
             return {**entry, "status": "Error", "diagnostic": "The comparison exceeded the nesting limit."}
     observation["matched"] = matched

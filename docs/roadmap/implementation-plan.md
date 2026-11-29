@@ -4,7 +4,7 @@ A sequência é proposta e cada etapa começa após revisão de suas dependênci
 
 Os milestones 1 e 2 entregam validação estrutural e evidência comportamental local. Os milestones 3 e 4 permitem validar políticas com candidatas manuais. A primeira automação autônoma pode então operar em ambiente controlado antes da integração com publicação e distribuição. O milestone 9 depende da validação manual dos fluxos que automatiza. Hardening no milestone 10 complementa proteções presentes desde a primeira execução.
 
-O Milestone 3 está em revisão. O fluxo simulado foi exercitado e a execução real depende de autorização e credencial dedicada. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 4 depende de aprovação explícita.
+O Milestone 4 está em revisão com evidência offline. A calibração do piloto e a evidência de benchmark vivo continuam pendentes. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 5 depende de aprovação explícita.
 
 ## Milestone 0 — Fundação do projeto e arquitetura
 
@@ -55,7 +55,7 @@ O Milestone 3 está em revisão. O fluxo simulado foi exercitado e a execução 
 - **Objetivo** — Decidir promoção com regras reproduzíveis.
 - **Escopo** — Políticas configuráveis, métricas obrigatórias e regras de trade-off.
 - **Dependências** — 3.
-- **Entregáveis** — Quality Gate Engine e política piloto versionada.
+- **Entregáveis** — Quality Gate Engine, política piloto versionada e evidência de decisões controladas. Veja a [Specification](../specifications/quality-gates.md#contratos-executáveis-do-milestone-4).
 - **Aceitação** — Mesma evidência e política geram a mesma decisão. Violações críticas e dados insuficientes bloqueiam avanço.
 - **Riscos** — Calibrar política com amostra estreita.
 - **Definition of Done** — Revisar política piloto, casos limítrofes, custos e motivos de decisão antes de ampliar o uso.
@@ -126,3 +126,16 @@ O Milestone 3 está em revisão. O fluxo simulado foi exercitado e a execução 
 - **Riscos** — Coleta excessiva e custo de benchmarks.
 - **Definition of Done** — Demonstrar trilha de decisões, retenção aprovada e regressões cobertas em ambientes representativos.
 - **Rastreabilidade** — FR-002, FR-003, NFR-001, NFR-002, NFR-003, NFR-006. ADRs [0004](../adr/0004-eval-driven-evolution.md), [0007](../adr/0007-protected-evaluation-contracts.md), [0013](../adr/0013-provider-agnostic-architecture.md), [0015](../adr/0015-incremental-architecture.md).
+
+
+## Aceitação integrada do MVP
+
+Os critérios abaixo complementam os marcos existentes. O sequenciamento proposto coloca a segunda Skill e a validação Multi-Skill após o piloto de evolução. A escolha da segunda Skill e a autorização de leitura/importação para integração futura cabem ao maintainer.
+
+| Critérios | Marcos propostos | Prova de aceitação |
+| --- | --- | --- |
+| MVP-024 | 5 | Evoluir a primeira Skill por um loop limitado com Benchmark Report e decisão rastreada. |
+| MVP-025 e MVP-026 | 5–7 | Criar a segunda Skill junto aos seus Evals e validar coexistência, Trigger Evals positivos e negativos e End-to-End Evals com Expected Outputs. |
+| MVP-027 e MVP-028 | 5–8 | Importar Skills existentes do Clinic AI com autorização e preservar origem. Demonstrar evolução autônoma da cópia integrada. |
+| MVP-029 | 6–7 | Publicar versões imutáveis com aprovação humana vinculada ao conteúdo. |
+| MVP-030 e MVP-031 | 8 | Demonstrar adoção opcional de Skills globais e específicas pelo Clinic AI e rollback para versões anteriores. |
