@@ -28,7 +28,9 @@ Read the relevant specifications before implementation. Use progressive disclosu
 - Prefer deterministic solutions and add dependencies or abstractions only with a demonstrated need. Preserve backward compatibility where applicable.
 - Protect Evaluation Contracts, datasets, and policies. Never weaken, remove, or manipulate Evals to improve results artificially. Apply least privilege and keep evaluator and optimizer permissions independent.
 - Keep implementation, specifications, and acceptance criteria consistent. Verify the applicable Definition of Done and report assumptions, uncertainties, trade-offs, and validation gaps.
-- Require explicit authorization for commits, pushes, merges, publication, and creation of external resources.
+- The maintainer authorizes local commits and annotated version tags at the end of each completed stage or story. Require separate explicit authorization for pushes, merges, publication, and creation of external resources.
+- Use Conventional Commits with a scope, a Brazilian Portuguese subject and body, and a final `Co-authored-by: OpenAI <model-id>` trailer identifying the actual model. Group changes by responsibility and stage only related files.
+- At each completed stage or story, use Semantic Versioning for the platform. Bump MAJOR for incompatible public changes, MINOR for compatible features, or PATCH for compatible fixes. Keep `pyproject.toml` and the annotated `vX.Y.Z` tag aligned. Verify the applicable gates before tagging. Version evaluation contracts independently.
 
 ## Language policy
 
