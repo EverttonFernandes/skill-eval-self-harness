@@ -23,7 +23,7 @@ O catálogo verifica a estrutura. O avaliador verifica o comportamento de artefa
 
 ## Demonstração local de avaliação
 
-Na raiz do repositório e com o pacote Python instalado conforme os passos acima, execute a demonstração controlada. Ela usa respostas sintéticas em JSON e grava evidência validada pelo schema. Os três cenários exercitam aprovação objetiva, falha objetiva e uma assertion semântica pendente. A demonstração valida o funcionamento do motor. O comportamento da Skill com um agente permanece sem avaliação.
+Na raiz do repositório e com o pacote Python instalado conforme os passos acima, execute a demonstração controlada. Ela usa respostas sintéticas em JSON e grava evidência validada pelo schema. Os seis cenários exercitam aprovação objetiva, falha objetiva e uma assertion semântica pendente. A demonstração valida o funcionamento do motor. O comportamento da Skill com um agente permanece sem avaliação.
 
 ```sh
 python -m sesh.evaluation > evaluation-results.json
@@ -38,19 +38,19 @@ mkdir -p artifacts
 python -m sesh.benchmarking --runs 1 > artifacts/milestone-3-fake.json
 ```
 
-O modo real requer autorização explícita do maintainer e `CODEX_API_KEY` dedicada, disponibilizada de forma segura no ambiente.
+Use `--trace-fixture` para observar a seleção programada da Skill e as leituras verificadas no workspace local. O controle positivo lê `SKILL.md` e `references/testing-patterns.md`. O controle negativo registra a decisão explícita de dispensar a Skill. Nos demais cenários, a seleção fica desconhecida. O maintainer adiou o piloto real com LangChain para uma possível v2 ou futura adoção corporativa.
 
 ```sh
-python -m sesh.benchmarking --context java --skill java-unit-testing --runs 1 \
-  --live --model gpt-6.2-sol --grader-model gpt-6.2-sol --timeout 90 \
-  --max-provider 6 --max-grader 2 > artifacts/milestone-3-live.json
+mkdir -p artifacts
+python -m sesh.benchmarking --trace-fixture > artifacts/local-trace.json
+python -m sesh.quality_gates artifacts/local-trace.json --simulation
 ```
 
 Para separar os contratos do avaliador da materialização da candidata, use `--candidate-catalog`. A exportação local com `--replay` permite revisar grading decisivo quando a retenção de respostas for autorizada. Consulte [Benchmarking](docs/specifications/benchmarking.md).
 
 ## Quality Gates locais
 
-Avalie o relatório salvo do benchmark simulado com a política piloto. O resultado esperado é `INCONCLUSIVE` e código de saída 1 porque faltam as observações obrigatórias de Safety e Trigger. Uma decisão simulada não autoriza promoção.
+Avalie o relatório salvo do benchmark simulado com a política piloto. O resultado esperado é `INCONCLUSIVE` e código de saída 1 porque faltam observações verificadas de ativação e as repetições exigidas. Uma decisão simulada não autoriza promoção.
 
 ```sh
 python -m sesh.quality_gates artifacts/milestone-3-fake.json --simulation > artifacts/milestone-4-gates.json

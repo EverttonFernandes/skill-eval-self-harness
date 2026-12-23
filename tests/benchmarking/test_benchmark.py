@@ -45,8 +45,8 @@ class BenchmarkTests(unittest.TestCase):
     def test_dry_run_materializes_only_skill_and_references(self):
         provider = InspectingProvider(ROOT)
         report = self.execute(provider)
-        self.assertEqual(report["calls"], {"generation": 6, "grading": 2})
-        self.assertEqual(len({request.workspace for request, _ in provider.requests}), 8)
+        self.assertEqual(report["calls"], {"generation": 12, "grading": 2})
+        self.assertEqual(len({request.workspace for request, _ in provider.requests}), 14)
         self.assertTrue(all(not request.workspace.exists() for request, _ in provider.requests))
         for pair in report["pairs"]:
             self.assertFalse(pair["baseline"]["generation"]["skill_available"])
@@ -54,7 +54,7 @@ class BenchmarkTests(unittest.TestCase):
             self.assertIsNone(pair["candidate"]["generation"]["activation_observed"])
         self.assertEqual(report["candidate"]["reference_count"], 2)
         self.assertEqual(
-            sum(bool(files) and request.output_schema is None for request, files in provider.requests), 3
+            sum(bool(files) and request.output_schema is None for request, files in provider.requests), 6
         )
         self.assertTrue(
             all(
@@ -64,14 +64,14 @@ class BenchmarkTests(unittest.TestCase):
                 for name in files
             )
         )
-        self.assertEqual(report["comparison"]["counts"]["preserved"], 5)
+        self.assertEqual(report["comparison"]["counts"]["preserved"], 8)
         self.assertEqual(report["comparison"]["counts"]["incomplete"], 1)
         self.assertIsNone(report["metrics"]["baseline"]["generation"]["input_tokens"]["mean"])
         json.dumps(report, allow_nan=False)
 
     def test_same_prompt_and_model_in_each_pair_and_order_alternates(self):
         provider = InspectingProvider(ROOT)
-        report = self.execute(provider, runs=2, max_provider=12, max_grader=4)
+        report = self.execute(provider, runs=2, max_provider=24, max_grader=4)
         generations = [req for req, _ in provider.requests if not req.output_schema]
         self.assertTrue(
             all(
@@ -80,7 +80,7 @@ class BenchmarkTests(unittest.TestCase):
             )
         )
         self.assertEqual(report["pairs"][0]["order"], ("baseline", "candidate"))
-        self.assertEqual(report["pairs"][3]["order"], ("candidate", "baseline"))
+        self.assertEqual(report["pairs"][6]["order"], ("candidate", "baseline"))
 
     def test_champion_mode_requires_explicit_catalog(self):
         with self.assertRaisesRegex(EvaluationInputError, "explicit reference"):
@@ -88,6 +88,25 @@ class BenchmarkTests(unittest.TestCase):
         report = self.execute(mode="champion-challenger", champion_catalog=ROOT / "contexts")
         self.assertEqual(report["baseline"]["sha256"], report["candidate"]["sha256"])
         self.assertTrue(all(pair["baseline"]["generation"]["skill_available"] for pair in report["pairs"]))
+
+    def test_smoke_checks_selection_and_limits_before_dispatch(self):
+        ids = ["behavioral-judgment", "trigger-java-unit-tests", "trigger-documentation"]
+        provider = InspectingProvider(ROOT)
+        for options in (
+            {"smoke_scenarios": ids[:2]},
+            {"smoke_scenarios": [*ids[:2], "unknown"]},
+            {"smoke_scenarios": [*ids[:2], ids[0]]},
+            {"runs": 2},
+            {"timeout": 91},
+            {"max_provider": 5},
+            {"max_grader": 1},
+        ):
+            with self.subTest(options=options), self.assertRaises(EvaluationInputError):
+                self.execute(provider, **({"smoke_scenarios": ids} | options))
+        self.assertEqual(provider.requests, [])
+        report = self.execute(provider, smoke_scenarios=ids, max_provider=12, max_grader=4)
+        self.assertEqual(report["limits"], {"generation": 6, "grading": 2, "retries": 0})
+        self.assertEqual(report["contracts"], self.execute()["contracts"])
 
     def test_budget_blocks_before_dispatch(self):
         for key, limit in (("max_provider", 5), ("max_grader", 1)):

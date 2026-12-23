@@ -13,7 +13,14 @@ from unittest.mock import patch
 from sesh.benchmarking import __main__ as benchmark_cli
 from sesh.evaluation import __main__ as evaluation_cli
 
-EVALUATION_RESULT = [{"scenarios": [{"status": status} for status in ("Passed", "Failed", "Not Executed")]}]
+EVALUATION_RESULT = [
+    {
+        "scenarios": [
+            {"status": status}
+            for status in ("Passed", "Failed", "Not Executed", "Passed", "Passed", "Passed")
+        ]
+    }
+]
 BENCHMARK_RESULT = {"execution": "fake", "stopped": None}
 
 

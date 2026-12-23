@@ -27,12 +27,20 @@ Tokens de entrada, saída e cache usam as categorias do CLI. O total soma entrad
 
 ## Limites e execução
 
+`--smoke-scenarios` recebe três IDs distintos e inequívocos. A seleção segue a ordem do catálogo e preserva os hashes do plano integral. O smoke limita a execução a uma repetição por braço, seis gerações, dois gradings e 90 segundos por chamada. Limites inferiores continuam válidos. O Quality Gate Engine verifica completude contra o catálogo inteiro, inclusive os pares omitidos. O piloto usa `behavioral-judgment` e os dois cenários de Trigger para exercitar o grader e os casos de ativação positiva e negativa.
+
 O comando reproduzível está no [README em PT-BR](../../README.pt-BR.md#benchmark-local). O modo fake é padrão e usa respostas simuladas. O modo real exige `--live`, os dois modelos explícitos, credencial dedicada e autorização do maintainer. Os limites de chamadas de geração e de grading são verificados antes do despacho. Cada subprocesso tem timeout e limite combinado de 1 MiB de saída capturada. O SESH não reexecuta chamadas e encerra o experimento quando há falha operacional do provider. O limite de chamadas delimita invocações do CLI. Retries internos e o número de turnos de ferramentas dentro de uma invocação dependem do provider. O adapter não calcula custos nem impõe um teto monetário.
 
 O ambiente foi verificado localmente com Codex CLI 0.171.0-alpha.13.2 para opções e uma prova de acesso em sandbox. A carga viva, a disponibilidade de modelos, a aplicação do perfil em `exec` e a ausência de interferência de Skills administrativas ou do sistema seguem pendentes de verificação. A credencial dedicada evita copiar a sessão pessoal. Artefatos legíveis da conta local e dados sensíveis devem permanecer fora do diretório experimental. A experiência usa somente entradas sintéticas revisadas e não verifica compilação de código gerado.
 
 **Rastreabilidade.** FR-003, NFR-002 e NFR-004 no [PRD](../product/prd.md). As escolhas de adapter, configuração do grader e protocolo experimental seguem em revisão. ADRs [0005](../adr/0005-champion-challenger.md) e [0013](../adr/0013-provider-agnostic-architecture.md) continuam `Proposed`.
 
-### Validação viva pendente
+### Instrumentação local
+
+O comando `--trace-fixture` usa um carregador controlado pelo avaliador antes da resposta simulada de cada braço com snapshot. A fixture programa a decisão de seleção separadamente da leitura. O carregador aceita arquivos do manifesto, confere os bytes com o snapshot congelado e registra somente hash do snapshot, indicadores e nomes relativos das References lidas. O par identifica contrato, cenário, repetição e braço. A origem é `fixture`. O trace cobre exclusivamente as operações mediadas pelo carregador.
+
+Uma seleção negativa explícita produz `false`. Sem decisão, a ativação fica desconhecida, inclusive diante de leitura isolada. Sem ações, o trace não acrescenta observações. O controle positivo lê uma Reference e o negativo dispensa a Skill. Os valores de precisão e recall medem a reprodução desses controles. O modo é exclusivo da simulação.
+
+### Validação viva adiada
 
 O preflight do Fix 1 confirmou o Codex CLI 0.171.0-alpha.13.2 e os parâmetros de JSONL, sandbox, sessão efêmera e schema de saída. As referências oficiais consultadas descrevem eventos de turno, mensagens e tools. Não foi confirmado um evento contratado de ativação ou leitura associado à Skill. O método alternativo proposto é um trace explícito, coletado por instrumentação autorizada do avaliador e validado em casos positivos e negativos. Seu desenho e qualquer consumo do provider exigem aprovação separada.

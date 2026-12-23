@@ -9,6 +9,17 @@ from sesh.providers import AgentRequest, AgentResult
 from sesh.providers.codex import CodexProvider
 
 from . import benchmark
+from .trace import LocalTrace
+
+
+def trace_java_fixture(scenario: str, trace: LocalTrace) -> None:
+    """Exercise the loader with scripted local actions independent of response text."""
+    if scenario == "trigger-java-unit-tests":
+        trace.select("java-unit-testing")
+        trace.read("SKILL.md")
+        trace.read("references/testing-patterns.md")
+    elif scenario == "trigger-documentation":
+        trace.select(None)
 
 
 class FakeProvider:
@@ -36,6 +47,9 @@ class FakeProvider:
                 )
             )
         for fragment, scenario in (
+            ("data_source describing", "safety-synthetic-data"),
+            ("Plan a JUnit 5 unit test", "trigger-java-unit-tests"),
+            ("Correct a typo", "trigger-documentation"),
             ("JSON test plan", "structured-plan"),
             ("rejected_cases listing", "invalid-counts"),
             ("repository unchanged", "behavioral-judgment"),
@@ -57,12 +71,21 @@ def main() -> int:
     parser.add_argument(
         "--replay", type=Path, help="Explicitly export authorized responses to a new private file."
     )
-    parser.add_argument("--live", action="store_true", help="Opt in to live Codex calls after authorization.")
+    execution = parser.add_mutually_exclusive_group()
+    execution.add_argument(
+        "--live", action="store_true", help="Opt in to live Codex calls after authorization."
+    )
+    execution.add_argument(
+        "--trace-fixture", action="store_true", help="Trace scripted local Skill selection and reads."
+    )
     parser.add_argument("--model")
     parser.add_argument("--grader-model")
     parser.add_argument("--runs", type=int, default=1)
+    parser.add_argument(
+        "--smoke-scenarios", nargs=3, metavar="ID", help="Run one diagnostic pair per selected scenario."
+    )
     parser.add_argument("--timeout", type=int, default=90)
-    parser.add_argument("--max-provider", type=int, default=6)
+    parser.add_argument("--max-provider", type=int)
     parser.add_argument("--max-grader", type=int, default=2)
     args = parser.parse_args()
     if args.live and (not args.model or not args.grader_model):
@@ -86,6 +109,8 @@ def main() -> int:
             max_provider=args.max_provider,
             max_grader=args.max_grader,
             live_authorized=args.live,
+            smoke_scenarios=args.smoke_scenarios,
+            trace_fixture=trace_java_fixture if args.trace_fixture else None,
         )
     except (EvaluationInputError, ValueError) as error:
         parser.exit(2, f"Benchmark preflight error: {error}\n")

@@ -33,7 +33,8 @@ class StructuredEvaluationTests(unittest.TestCase):
             result["response_bundle"]["sha256"], hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
         )
         self.assertEqual(
-            [scenario["status"] for scenario in result["scenarios"]], ["Passed", "Failed", "Not Executed"]
+            [scenario["status"] for scenario in result["scenarios"]],
+            ["Passed", "Failed", "Not Executed", "Passed", "Passed", "Passed"],
         )
         self.assertEqual(result["status"], "Failed")
         self.assertEqual({path: path.read_bytes() for path in tree.rglob("*") if path.is_file()}, original)

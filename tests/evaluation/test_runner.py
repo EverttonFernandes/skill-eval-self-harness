@@ -30,7 +30,8 @@ class RunnerTests(unittest.TestCase):
         bundle["responses"]["test-planning"]["invalid-counts"]["rejected_cases"] = [0, 5]
         result = self.evaluate(bundle)
         self.assertEqual(
-            [case["status"] for case in result["scenarios"]], ["Passed", "Passed", "Not Executed"]
+            [case["status"] for case in result["scenarios"]],
+            ["Passed", "Passed", "Not Executed", "Passed", "Passed", "Passed"],
         )
         self.assertEqual(result["status"], "Not Executed")
         self.assertEqual(self.evaluate(bundle)["response_bundle"], result["response_bundle"])

@@ -76,7 +76,7 @@ def test_evaluator_owns_the_plan_with_two_distinct_snapshots(tmp_path):
         shutil.copytree(ROOT / directory, trusted / directory)
     shutil.copytree(ROOT / "contexts", candidate / "contexts")
     proposal = ROOT / ".bootstrap/proposals/test-planning-1.1.0.contract.json"
-    (trusted / CONTRACT).write_bytes(proposal.read_bytes())
+    assert (trusted / CONTRACT).read_bytes() == proposal.read_bytes()
     document = json.loads(proposal.read_bytes())
     candidate_skill = candidate / SKILL / "SKILL.md"
     with candidate_skill.open("a") as stream:

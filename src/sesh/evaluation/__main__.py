@@ -26,7 +26,7 @@ def main() -> int:
         parser.exit(2, f"Evaluation input error: {error}\n")
     print(json.dumps(results, indent=2, allow_nan=False))
     observed = [[case["status"] for case in result["scenarios"]] for result in results]
-    return 0 if observed == [["Passed", "Failed", "Not Executed"]] else 1
+    return 0 if observed == [["Passed", "Failed", "Not Executed", "Passed", "Passed", "Passed"]] else 1
 
 
 if __name__ == "__main__":

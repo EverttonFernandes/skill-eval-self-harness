@@ -21,6 +21,6 @@ class BenchmarkIntegrationTests(unittest.TestCase):
         )
         report = json.loads(run.stdout)
         self.assertEqual(report["execution"], "fake")
-        self.assertEqual(report["calls"], {"generation": 6, "grading": 2})
-        self.assertEqual(report["comparison"]["counts"]["preserved"], 5)
+        self.assertEqual(report["calls"], {"generation": 12, "grading": 2})
+        self.assertEqual(report["comparison"]["counts"]["preserved"], 8)
         self.assertEqual(report["comparison"]["counts"]["incomplete"], 1)

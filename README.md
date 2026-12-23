@@ -23,7 +23,7 @@ The catalog checks structure. The evaluator checks the behavior of synthetic tes
 
 ## Local evaluation demo
 
-From the repository root, with the Python package installed as above, run the controlled demonstration. It uses synthetic JSON responses and writes schema-validated evidence. The three scenarios exercise an objective pass, an objective failure, and a pending semantic assertion. The demonstration validates the engine mechanics. Skill behavior with an agent remains unevaluated.
+From the repository root, with the Python package installed as above, run the controlled demonstration. It uses synthetic JSON responses and writes schema-validated evidence. The six scenarios exercise an objective pass, an objective failure, and a pending semantic assertion. The demonstration validates the engine mechanics. Skill behavior with an agent remains unevaluated.
 
 ```sh
 python -m sesh.evaluation > evaluation-results.json
@@ -38,19 +38,19 @@ mkdir -p artifacts
 python -m sesh.benchmarking --runs 1 > artifacts/milestone-3-fake.json
 ```
 
-Live mode requires explicit maintainer authorization and a dedicated `CODEX_API_KEY` provided securely in the environment.
+Use `--trace-fixture` to observe scripted Skill selection and verified reads in the local workspace. The positive control reads `SKILL.md` and `references/testing-patterns.md`. The negative control explicitly selects no Skill. Other scenarios leave selection unknown. The maintainer deferred the live LangChain pilot to a possible v2 or future corporate rollout.
 
 ```sh
-python -m sesh.benchmarking --context java --skill java-unit-testing --runs 1 \
-  --live --model gpt-6.2-sol --grader-model gpt-6.2-sol --timeout 90 \
-  --max-provider 6 --max-grader 2 > artifacts/milestone-3-live.json
+mkdir -p artifacts
+python -m sesh.benchmarking --trace-fixture > artifacts/local-trace.json
+python -m sesh.quality_gates artifacts/local-trace.json --simulation
 ```
 
 For separate evaluation-owned contracts and candidate materialization, use `--candidate-catalog`. A local `--replay` export enables independent review of decisive grading when response retention is authorized. See [Benchmarking](docs/specifications/benchmarking.md).
 
 ## Local quality gates
 
-Evaluate the saved fake benchmark with the pilot policy. Expect `INCONCLUSIVE` and exit code 1 because the report lacks the required Safety and Trigger observations. A simulated decision cannot authorize promotion.
+Evaluate the saved fake benchmark with the pilot policy. Expect `INCONCLUSIVE` and exit code 1 because the report lacks verified activation observations and the required repetitions. A simulated decision cannot authorize promotion.
 
 ```sh
 python -m sesh.quality_gates artifacts/milestone-3-fake.json --simulation > artifacts/milestone-4-gates.json

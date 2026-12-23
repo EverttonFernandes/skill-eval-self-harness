@@ -4,7 +4,7 @@ A sequência é proposta e cada etapa começa após revisão de suas dependênci
 
 Os milestones 1 e 2 entregam validação estrutural e evidência comportamental local. Os milestones 3 e 4 permitem validar políticas com candidatas manuais. A primeira automação autônoma pode então operar em ambiente controlado antes da integração com publicação e distribuição. O milestone 9 depende da validação manual dos fluxos que automatiza. Hardening no milestone 10 complementa proteções presentes desde a primeira execução.
 
-O Milestone 4 está em revisão com evidência offline. A calibração do piloto e a evidência de benchmark vivo continuam pendentes. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 5 depende de aprovação explícita.
+O Milestone 4 está em revisão com evidência offline. O maintainer delimitou a decisão A à instrumentação local. A decisão B, que inclui o piloto com LangChain e a coleta de dados reais para calibração, fica adiada para uma possível v2 ou futura adoção corporativa. O [MVP Checklist](mvp-checklist.md) registra evidências e pendências. O avanço ao Milestone 5 depende de aprovação explícita.
 
 ## Milestone 0 — Fundação do projeto e arquitetura
 

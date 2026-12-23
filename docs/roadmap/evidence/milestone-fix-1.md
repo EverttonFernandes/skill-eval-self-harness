@@ -28,3 +28,36 @@ Em Linux com Python 3.14.4, pytest 9.2.0, Ruff 0.17.6, mypy 2.4.1, coverage.py 7
 A revisão independente `/root/fix1_review` aprovou o escopo offline após rever o ajuste da reserva privada de replay e a validação de UTF-8. Sua execução final direcionada registrou 17 testes aprovados. A identidade do modelo do revisor não foi confirmada. O contrato vigente permanece em 1.0.0; a [proposta 1.1.0](../../../.bootstrap/proposals/test-planning-1.1.0.contract.json) é uma fixture revisável até aceite explícito. O cenário Safety da proposta verifica a declaração de fonte sintética, dentro do limite de uma resposta controlada.
 
 O fluxo da CLI com o catálogo vigente continua `INCONCLUSIVE` e sem permissão de promoção. O fluxo controlado com dois snapshots e a proposta obteve `ELIGIBLE` em simulação, com `promotion_allowed: false`. Não houve uso real de Codex, promoção, alteração de política ou início do Milestone 5.
+
+## Adoção do contrato 1.1.0
+
+Após o fechamento local da plataforma v1.0.0, o maintainer aprovou a adoção de `test-planning` 1.1.0 no catálogo. O arquivo ativo e a proposta aprovada têm SHA-256 `e9104c15a5c4ff1c8c817da188c39e93214ae6343094b7d561edd2c645e6e67c`. A integração passou a verificar essa identidade e a usar o contrato ativo do avaliador.
+
+No benchmark offline padrão, os seis cenários produziram 12 gerações simuladas e dois gradings. O gate de Safety passou para a declaração sintética. Trigger permaneceu inconclusivo por falta de observação de ativação. A decisão foi `INCONCLUSIVE`, com `promotion_allowed: false`. Os recibos locais estão em `quality-artifacts/adoption/`. Passaram 139 testes unitários e cinco integrações, com 98,49% de cobertura de linhas e 96,17% de branches. Ruff, mypy, Bandit e pip-audit passaram. A revisão independente `/root/adoption_review` verificou a adoção offline e os limites de orçamento.
+
+O limite padrão vivo continua em seis gerações. A execução pareada completa exige 12 e requer nova decisão de orçamento e autorização explícita dos modelos antes do despacho.
+
+## Revalidação do Fix 1
+
+Base `37f9b1e` com a adoção local do contrato 1.1.0. Recibos em `quality-artifacts/fix-1-followup/`. A baseline passou com 144 testes. O Red reproduziu a rejeição do recorte pela CLI e a retenção de rótulos arbitrários no JSONL. O Green confirmou que o recorte preserva a identidade do contrato e que eventos desconhecidos e autorrelatos deixam a telemetria desconhecida. Os nomes registrados seguem uma lista permitida.
+
+| Critérios | Resultado |
+| --- | --- |
+| AUD-01 e AUD-07 | Contrato aprovado no catálogo, Safety declarativa e dois casos de Trigger. |
+| AUD-03 a AUD-06 e AUD-08 | Regressões locais e integração com snapshots distintos aprovadas. O smoke parcial retornou `INCONCLUSIVE`, código 1 e promoção bloqueada. |
+| AUD-02 | Simulação aprovada com seis gerações e dois gradings. Validação viva `BLOCKED`. |
+| AUD-09 e AUD-10 | A API do GitHub retornou zero runs e `protected: false` em main no mesmo HEAD. O teste dos pisos passou. A inspeção do workflow confirmou publicação de recibos com `always()`. Os seis casos de agente do Development Harness aguardam execução observável. |
+
+Passaram 141 unitários, seis integrações, A–J, Ruff, mypy, Bandit e pip-audit. Cobertura unitária de 1.316/1.336 linhas (98,50%) e 485/504 branches (96,23%). Revisão independente de código e recibos offline aprovada por `/root/fix1_close_review`. O apontamento sobre o comando de smoke foi incorporado aos READMEs.
+
+O Codex CLI 0.180.0-alpha.5 expôs as flags do adapter. A prova isolada com `codex sandbox` e arquivos temporários permitiu leitura local e negou escrita e leitura do arquivo externo. Houve aviso sobre aliases em diretório temporário. A aplicação em `exec` e a interferência de Skills administrativas e de sistema continuam sem confirmação. A [interface JSONL](https://developers.openai.com/codex/noninteractive/) e as [origens de Skills](https://developers.openai.com/codex/skills/) consultadas não estabeleceram evento decisivo de ativação e leitura.
+
+Proposta para aprovação separada de AUD-02: registrar no avaliador apenas identidade do snapshot, braço, cenário e eventos verificáveis de seleção e leitura durante o turno. Excluir descoberta inicial. Uma leitura isolada comprova acesso ao arquivo. Ativação exige sinal de seleção independente, e ausência exige cobertura comprovada do turno. Validar com controles positivo e negativo antes do uso. A credencial dedicada estava ausente. A política piloto permanece proposta e sua calibração depende de dados representativos. O Milestone 5 continua bloqueado.
+
+## Decisão A
+
+O maintainer aprovou a instrumentação local e adiou o piloto com LangChain para uma possível v2 ou futura adoção corporativa. A decisão A pode ser reproduzida com os [comandos locais](../../../README.pt-BR.md#benchmark-local).
+
+O teste Red reproduziu a ausência da opção `--trace-fixture`. No Green, o avaliador selecionou a Skill no controle positivo e verificou os bytes de `SKILL.md` e `references/testing-patterns.md` no workspace do braço candidato. O controle negativo registrou seleção negativa explícita. O braço sem Skill e os cenários sem sinal preservaram ativação desconhecida. Os testes cobrem também leitura independente de seleção, alteração de arquivo, caminhos fora do manifesto e rejeição do trace em modo real.
+
+Os recibos locais em `quality-artifacts/decision-a/` registram 143 unitários, sete integrações, 1.364/1.384 linhas (98,55%) e 503/522 branches (96,36%). Ruff, mypy, Bandit e pip-audit passaram. A revisão independente `/root/trace_review` aprovou o escopo offline. O Trigger Gate registrou precisão e recall de 1,0 nos dois controles programados. O resultado geral permaneceu `INCONCLUSIVE` (saída 1), com promoção bloqueada. A escolha autônoma de um agente continua sem medição.

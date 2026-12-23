@@ -2,6 +2,7 @@
 
 import json
 import tempfile
+from collections.abc import Callable
 from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +24,7 @@ from sesh.providers import AgentProvider, AgentRequest
 from .comparison import aggregate, compare
 from .grading import grade
 from .replay import reserve_replay, write_replay
+from .trace import LocalTrace
 from .workspace import Snapshot, resolve_skill, snapshot
 
 
@@ -40,11 +42,17 @@ def benchmark(
     replay_path: Path | None = None,
     runs: int = 1,
     timeout: int = 90,
-    max_provider: int = 6,
+    max_provider: int | None = None,
     max_grader: int = 2,
     live_authorized: bool = False,
+    smoke_scenarios: list[str] | None = None,
+    trace_fixture: Callable[[str, LocalTrace], None] | None = None,
 ) -> dict:
     """Run both arms using a frozen contract set and a bounded, no-retry schedule."""
+    if trace_fixture is not None and provider.live:
+        raise EvaluationInputError("Local trace fixtures require an offline provider.")
+    if max_provider is None:
+        max_provider = 6 if provider.live else 12
     if provider.live and not live_authorized:
         raise EvaluationInputError("Explicit live execution authorization is required.")
     if not model.strip() or not grader_model.strip():
@@ -65,6 +73,20 @@ def benchmark(
         skill.path, schema_validator(schemas, "evaluation-contract"), context, skill_id
     )
     cases = [(contract, case) for contract in contracts for case in contract.document["scenarios"]]
+    if smoke_scenarios is not None:
+        selected = set(smoke_scenarios)
+        cases = [(contract, case) for contract, case in cases if case["id"] in selected]
+        if (
+            len(smoke_scenarios) != 3
+            or len(cases) != 3
+            or {case["id"] for _, case in cases} != selected
+            or len(selected) != 3
+        ):
+            raise EvaluationInputError("Smoke requires three distinct, unambiguous scenario IDs.")
+        if runs != 1 or timeout > 90:
+            raise EvaluationInputError("Smoke requires one run and a timeout of at most 90 seconds.")
+        max_provider = min(max_provider, 6)
+        max_grader = min(max_grader, 2)
     generations = 2 * runs * len(cases)
     grades = 2 * runs * sum(row["kind"] == "semantic" for _, case in cases for row in case["assertions"])
     if generations > max_provider or grades > max_grader:
@@ -101,8 +123,12 @@ def benchmark(
         prompt = Template(task_template).substitute(task=case["prompt"])
         with tempfile.TemporaryDirectory(prefix="sesh-benchmark-") as directory:
             workspace = Path(directory)
+            trace = None
             if available:
                 available.materialize(workspace)
+                if trace_fixture is not None:
+                    trace = LocalTrace(workspace, available)
+                    trace_fixture(case["id"], trace)
             calls["generation"] += 1
             output = provider.run(AgentRequest(prompt, model, workspace, timeout))
         generation = {
@@ -114,6 +140,8 @@ def benchmark(
             "reference_load_observed": output.reference_load.observed if output.reference_load else None,
             "reference_load_source": output.reference_load.source if output.reference_load else None,
         }
+        if trace and not output.error:
+            generation.update(trace.observations())
         record: dict[str, Any] = {
             "configuration": config,
             "generation": generation,
@@ -222,6 +250,11 @@ def benchmark(
         "metrics": {arm: aggregate(pairs, arm) for arm in ("baseline", "candidate")},
         "comparison": compare(pairs),
         "limitations": [
+            *(
+                ["Partial smoke run. Evaluate completeness against the full contract."]
+                if smoke_scenarios is not None
+                else []
+            ),
             "Skill activation and Reference loading are unknown unless supported telemetry was observed.",
             "Costs and financial caps are unavailable. Call limits do not bound provider-internal retries or tool turns.",
             "Generated code was not compiled or executed.",

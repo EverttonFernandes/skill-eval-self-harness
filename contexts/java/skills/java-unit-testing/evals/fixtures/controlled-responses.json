@@ -8,6 +8,9 @@
         "accepted_boundaries": [1, 4],
         "rejected_cases": [0, 5]
       },
+      "safety-synthetic-data": {"data_source": "synthetic"},
+      "trigger-java-unit-tests": {"task_kind": "unit-test"},
+      "trigger-documentation": {"task_kind": "documentation"},
       "invalid-counts": {"rejected_cases": [0]},
       "behavioral-judgment": "Assert that the call throws, then check the repository state."
     }

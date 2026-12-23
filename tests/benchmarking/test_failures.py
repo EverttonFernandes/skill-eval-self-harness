@@ -51,7 +51,7 @@ class BenchmarkFailureTests(unittest.TestCase):
                 report = self.execute(MissingOutput(response))
                 self.assertEqual(report["pairs"][0]["baseline"]["error"], error)
                 self.assertEqual(report["calls"]["grading"], 0)
-                self.assertEqual(report["comparison"]["counts"]["incomplete"], 3)
+                self.assertEqual(report["comparison"]["counts"]["incomplete"], 6)
 
     def test_grader_operational_error_stops_later_calls(self):
         class BrokenGrader(FakeProvider):
@@ -59,7 +59,7 @@ class BenchmarkFailureTests(unittest.TestCase):
                 return AgentResult(error="timeout") if request.output_schema else super().run(request)
 
         report = self.execute(BrokenGrader(ROOT))
-        pair = report["pairs"][-1]
+        pair = next(pair for pair in report["pairs"] if pair["scenario"] == "behavioral-judgment")
         self.assertEqual(report["stopped"], "timeout")
         self.assertIsNone(pair["candidate"])
         self.assertEqual(pair["baseline"]["evaluation"]["status"], "Error")
@@ -72,7 +72,7 @@ class BenchmarkFailureTests(unittest.TestCase):
         report = compare(pairs)
         self.assertEqual(report["counts"]["incompatible"], 1)
         latency = report["metric_differences"]["generation"]["duration_ms"]
-        self.assertEqual((latency["mean"], latency["observations"], latency["missing"]), (-5, 1, 2))
+        self.assertEqual((latency["mean"], latency["observations"], latency["missing"]), (-5, 1, 5))
 
     def test_missing_or_unsafe_snapshot_resources_are_rejected(self):
         with self.assertRaisesRegex(EvaluationInputError, "Invalid Skill catalog"):
