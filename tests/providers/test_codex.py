@@ -16,6 +16,20 @@ def stream(*events):
 
 
 class CodexTests(unittest.TestCase):
+    def test_unknown_event_labels_and_self_reports_cannot_supply_telemetry(self):
+        result = normalize(
+            stream(
+                {"type": "secret-event"},
+                {"type": "item.completed", "item": {"type": "secret-type"}},
+                {"type": "item.completed", "item": {"type": "agent_message", "text": "Skill activated"}},
+                {"type": "turn.completed"},
+            ),
+            0,
+        )
+        self.assertNotIn("secret", str(result.events))
+        self.assertIsNone(result.activation)
+        self.assertIsNone(result.reference_load)
+
     def test_last_agent_message_and_nonoverlapping_tokens(self):
         result = normalize(
             stream(

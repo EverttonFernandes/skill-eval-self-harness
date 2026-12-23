@@ -14,6 +14,18 @@ from pathlib import Path
 from . import AgentRequest, AgentResult
 
 MAX_OUTPUT = 1024 * 1024
+EVENT_TYPES = {
+    "thread.started",
+    "turn.started",
+    "turn.completed",
+    "turn.failed",
+    "error",
+    "item.started",
+    "item.updated",
+    "item.completed",
+}
+TOOL_TYPES = {"command_execution", "file_change", "mcp_tool_call", "web_search"}
+ITEM_TYPES = TOOL_TYPES | {"agent_message", "reasoning", "todo_list", "error"}
 
 
 def _error_category(text: str) -> str:
@@ -42,7 +54,7 @@ def normalize(raw: bytes, exit_code: int) -> AgentResult:
     error = None
     for event in events:
         kind = event["type"]
-        summaries.append({"type": kind})
+        summaries.append({"type": kind if kind in EVENT_TYPES else "unknown"})
         if kind in {"turn.failed", "error"}:
             error = _error_category(str(event.get("error", event.get("message", ""))))
             failed |= kind == "turn.failed"
@@ -51,16 +63,13 @@ def normalize(raw: bytes, exit_code: int) -> AgentResult:
             if not isinstance(item, dict):
                 return AgentResult(error="invalid-jsonl")
             item_type = item.get("type")
-            if isinstance(item_type, str):
+            if not isinstance(item_type, str):
+                continue
+            if item_type in ITEM_TYPES:
                 summaries[-1]["item_type"] = item_type
             if item_type == "agent_message" and isinstance(item.get("text"), str):
                 messages.append(item["text"])
-            if item_type in (
-                "command_execution",
-                "file_change",
-                "mcp_tool_call",
-                "web_search",
-            ) and isinstance(item.get("id"), str):
+            if item_type in TOOL_TYPES and isinstance(item.get("id"), str):
                 tools.add(item["id"])
         if kind == "turn.completed":
             completions += 1
